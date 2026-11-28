@@ -1,0 +1,20 @@
+{
+  "name": "13-wgpu-voxel-feedback-volume",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Native Tauri 2 and wgpu 3D voxel feedback volume laboratory",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:metal": "node scripts/run-backend.mjs metal",
+    "dev:metal:production": "node scripts/run-backend.mjs metal --features polar-production",
+    "dev:vulkan": "node scripts/run-backend.mjs vulkan",
+    "dev:dx12": "node scripts/run-backend.mjs dx12",
+    "dev:gl": "node scripts/run-backend.mjs gl",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

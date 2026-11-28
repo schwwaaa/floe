@@ -1,0 +1,16 @@
+{
+  "name": "polar-license-monorepo",
+  "private": true,
+  "description": "Polar.sh license keys for Tauri and Electron desktop apps: packages, examples, Workers and tools.",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "mock": "python3 tools/mock-polar.py",
+    "test:tauri-plugin": "cd packages/tauri-plugin-polar-license && cargo test",
+    "test:electron-package": "cd packages/electron-polar-license-package && npm install && npm test",
+    "test:electron-package:window": "cd packages/electron-polar-license-package && npm run test:electron",
+    "test:examples:electron": "cd examples/electron && npm install && npm test",
+    "test:examples:tauri": "node tools/with-mock.mjs \"cd examples/tauri/src-tauri && cargo test\"",
+    "test:workers": "cd workers/reclaim && node test/run.mjs && cd ../key-delivery && node test/run.mjs",
+    "test": "npm run test:tauri-plugin && npm run test:electron-package && npm run test:examples:electron && npm run test:examples:tauri && npm run test:workers"
+  }
+}

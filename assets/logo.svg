@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">polar-license logo: a key whose bow holds a north star</title>
+  <!-- Tile -->
+  <rect width="512" height="512" rx="112" fill="#0b0b0c"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#1c1c1f" stroke-width="2"/>
+
+  <!-- Construction geometry: thin guide lines (line-based, geometric) -->
+  <g fill="none" stroke="#2a2a2e" stroke-width="2">
+    <circle cx="200" cy="200" r="138"/>
+    <path d="M200 40 V360 M40 200 H360"/>
+    <path d="M86 86 L452 452"/>
+  </g>
+
+  <!-- The mark: a key, white strokes -->
+  <g fill="none" stroke="#ededed" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="200" r="92" stroke-width="22"/>
+    <path d="M265 265 L414 414" stroke-width="22"/>
+    <path d="M364 364 L332 396" stroke-width="20"/>
+    <path d="M404 404 L384 424" stroke-width="20"/>
+  </g>
+
+  <!-- North star inside the bow: four long points, thin diagonal rays -->
+  <path fill="#ededed" d="M200 140 L210 190 L260 200 L210 210 L200 260 L190 210 L140 200 L190 190 Z"/>
+  <g stroke="#ededed" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M172 172 L184 184 M228 172 L216 184 M172 228 L184 216 M228 228 L216 216"/>
+  </g>
+
+  <!-- Single accent -->
+  <circle cx="200" cy="200" r="7" fill="#7b61ff"/>
+</svg>
