@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>License activation, step by step · polar-license</title>
+<meta name="description" content="Every screen a customer sees, from the first launch to an ended trial, with real screenshots from the example apps.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html" aria-current="page">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html" aria-current="page">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Set up</p>
+<h1>License activation, step by step</h1>
+<p class="lede">Every screen a customer sees, in order. The screenshots are real, taken from the example apps running against a local stand-in for Polar.</p>
+
+<h2 id="first">1. First launch: the License required window</h2>
+<div class="grid c2">
+<div><p>On a computer with no license, only the controls window opens, with this window on top. Your app's real work (here, the renderer) hasn't started.</p>
+<p>The details block tells the customer the state: <em>Not activated</em>, this computer's name, and which Polar this build talks to. Test builds say "Test build — talking to the Polar sandbox".</p>
+<p>The customer pastes the key from their purchase email and clicks <strong>Activate</strong>. This is the only step that needs the internet.</p></div>
+<figure class="shot"><img src="../img/gate.webp" alt="License required window titled Activate this machine. Status Not activated, This computer vm, Key and Activated empty, Server Polar sandbox (test), Last check Not activated on this computer yet. A key field, Activate and Quit buttons, and the note Test build, talking to the Polar sandbox." width="464" loading="lazy" decoding="async"><figcaption>The Tauri example's License required window.</figcaption></figure>
+</div>
+
+<h2 id="activated">2. The Activated popup</h2>
+<p>After Polar accepts the key, the window closes, the app starts, and a popup says what kind of license this computer now has.</p>
+<div class="shots">
+<figure class="shot"><img src="../img/popup-paid.webp" alt="Popup: Activated. Thank you! The app is activated on this computer with a full license. From now on it starts without needing the internet. License Full license, Key, This computer." width="464" loading="lazy" decoding="async"><figcaption><strong>Paid key</strong>: "Thank you!" and <em>Full license</em>.</figcaption></figure>
+<figure class="shot"><img src="../img/popup-trial.webp" alt="Popup: Trial started. Your 14-day trial has started. You can use the app until December 12, 2026. License Trial, 14 days left; Trial ends December 12, 2026; Key; This computer." width="464" loading="lazy" decoding="async"><figcaption><strong>Trial key</strong>: the days left and the end date.</figcaption></figure>
+</div>
+
+<h2 id="about">3. The About window</h2>
+<p>Open it from the menu bar: in the <strong>app menu</strong> on macOS, and in a <strong>Help</strong> menu on Windows and Linux (shown below, from Linux). The License card in the app has the same button.</p>
+<figure class="shot"><img src="../img/menu-about.webp" alt="The app's menu bar with the Help menu open, showing the item About Junkpile wgpu Voxel Feedback Volume." width="900" loading="lazy" decoding="async"><figcaption>Help → About… in the Tauri example on Linux.</figcaption></figure>
+<div class="shots">
+<figure class="shot"><img src="../img/about-trial.webp" alt="About window: version 0.1.0, Status Activated, License Trial 14 days left, Expires December 12, 2026, Key, This computer, Activated date, Server, Last check Activated with Polar. Below: Bought the full version? A key field and an Activate full license button." width="464" loading="lazy" decoding="async"><figcaption>On a trial: a field for the full license key.</figcaption></figure>
+<figure class="shot"><img src="../img/about-paid.webp" alt="About window: version 0.1.0, Status Activated, License Full license, Expires Never, Key, This computer, Activated date, Server, Last check." width="464" loading="lazy" decoding="async"><figcaption>With a full license: Expires Never.</figcaption></figure>
+</div>
+
+<h2 id="upgrade">4. Upgrading from a trial</h2>
+<ol class="steps">
+<li><p>The customer buys the full version and gets a paid key by email.</p></li>
+<li><span class="where">App → About</span><p>They paste it into <strong>Bought the full version?</strong> and click <strong>Activate full license</strong>.</p><p class="expect">About closes and the popup says "Thank you!" with <em>Full license</em>. In Polar the trial key shows 0 activations and the paid key 1.</p></li>
+</ol>
+<p>A typo or a refused key shows a message under the field and leaves the trial as it was.</p>
+
+<h2 id="ended">5. When a trial ends</h2>
+<div class="grid c2">
+<div><p>At the first launch on or after the trial's end date, the License required window says <strong>Your trial has ended</strong>, with <em>Status: Trial ended</em> and the trial's key. This works offline, because the end date was saved at activation.</p>
+<p>A session that started before the end keeps running. Pasting a paid key here unlocks the app again.</p></div>
+<figure class="shot"><img src="../img/trial-ended.webp" alt="License required window titled Your trial has ended. Thanks for trying the app. Status Trial ended in red, the trial's key, the activation date, and Last check: The trial period for this key is over. Paste your full license key below." width="464" loading="lazy" decoding="async"><figcaption>The Tauri example after its trial key expired.</figcaption></figure>
+</div>
+
+<h2 id="release">6. Moving to another computer</h2>
+<p>In the License card, <strong>Release this machine</strong> needs two clicks within 4 seconds, so a stray click during a show can't release. Polar frees the activation first; only then is the local file deleted, and the app quits.</p>
+
+<h2 id="messages">Every message a customer can see</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Situation table"><table><thead><tr><th scope="col">Situation</th><th scope="col">Message</th></tr></thead><tbody><tr><td>Typo or unknown key</td><td>That license key wasn't recognized. Check that you pasted the whole key.</td></tr><tr><td>Key for another of your products</td><td>This license key is for a different product. Check that you're using the key from this app's purchase.</td></tr><tr><td>Every activation slot is used elsewhere</td><td>This license key is already activated on another computer… click "Release this machine"…</td></tr><tr><td>Key revoked or disabled</td><td>This license key has been deactivated.</td></tr><tr><td>Key past its end date</td><td>This license key has expired. If it was a trial key, the trial is over…</td></tr><tr><td>No internet while activating</td><td>Couldn't connect to the license server. Check your internet connection and try again.</td></tr><tr><td>Launch check: revoked</td><td>This license has been deactivated. The app keeps working until you close it; next time it opens, it will ask for a license key.</td></tr><tr><td>Launch check: trial ended</td><td>Your trial has ended. The app keeps working until you close it…</td></tr><tr><td>Launch check: offline</td><td>License not checked this time (no connection). Nothing changed.</td></tr></tbody></table></div>
+<p>Each message ends with "Need help? Contact …" when a support contact is set. Polar's raw replies go to the developer log, never to the customer.</p>
+
+<nav class="pager" aria-label="Previous and next page"><a href="polar-setup.html"><small>Previous</small>Set up Polar</a><a class="next" href="trials.html"><small>Next</small>Paid and trial keys</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

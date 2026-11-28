@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add it to your app · polar-license</title>
+<meta name="description" content="Install and configure the Tauri plugin or the Electron package in your own app.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html" aria-current="page">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html" aria-current="page">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Your app</p>
+<h1>Add it to your app</h1>
+<p class="lede">Both libraries do the same thing: gate your app until it's licensed, start it with no network once it is, and give you a drop-in UI.</p>
+
+<h2 id="tauri">Tauri v2</h2>
+<ol class="steps">
+<li><span class="where">src-tauri/Cargo.toml</span><div class="code" data-label="Cargo dependency"><pre tabindex="0"><code>[dependencies]
+tauri-plugin-polar-license = { git = "{REPO}" }</code></pre></div><p>Cargo finds the crate inside the repository by name.</p></li>
+<li><span class="where">src-tauri/src/main.rs</span><div class="code" data-label="Tauri builder"><pre tabindex="0"><code>tauri::Builder::default()
+    .plugin(
+        tauri_plugin_polar_license::Builder::new()
+            .production("POLAR-ORG-ID", "LICENSE-KEYS-BENEFIT-ID")
+            .production_trial("TRIAL-BENEFIT-ID")        <span class="tok-c">// optional</span>
+            .sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID")
+            .use_sandbox(cfg!(debug_assertions))
+            .support_contact("support@yourapp.com")
+            .on_licensed(|app| open_main_window(app))   <span class="tok-c">// runs once, on the main thread</span>
+            .build(),
+    )</code></pre></div></li>
+<li><span class="where">src-tauri/capabilities/default.json</span><div class="code" data-label="capability"><pre tabindex="0"><code>{ "identifier": "default", "windows": ["main"], "permissions": ["core:default", "polar-license:default"] }</code></pre></div></li>
+<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code>PolarLicenseUI.mount({
+  appName: "My App",
+  appVersion: "1.0.0",                 <span class="tok-c">// shown in the panel</span>
+  onReleased: () =&gt; quitApp(),
+});
+<span class="tok-c">// The panel doubles as your About window:</span>
+aboutMenuItem.onclick = () =&gt; PolarLicenseUI.openPanel();</code></pre></div><p>Copy <code>ui/polar-license.js</code> and <code>.css</code> from the plugin. Set <code>"withGlobalTauri": true</code> or pass <code>{ invoke }</code>.</p></li>
+</ol>
+<p>Reference: <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/rust-api.md">Rust API</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/frontend.md">front end</a></p>
+
+<h2 id="electron">Electron</h2>
+<ol class="steps">
+<li><span class="where">Your app's folder, regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code>npm install ~/Projects/polar-license/packages/electron-polar-license-package</code></pre></div><p>Not on npm yet; npm records it as a <code>file:</code> dependency and links it.</p></li>
+<li><span class="where">Main file, before app.whenReady()</span><div class="code" data-label="Electron setup"><pre tabindex="0"><code>const { setupPolarLicense, production, sandbox } = require("electron-polar-license-package");
+
+setupPolarLicense({
+  production: production("PROD-ORG-ID", "PROD-BENEFIT-ID", { trialBenefitId: "PROD-TRIAL-BENEFIT-ID" }),
+  sandbox: sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID"),
+  supportContact: "support@example.com",
+  onLicensed: async () =&gt; { await startEngine(); },   <span class="tok-c">// runs once</span>
+});</code></pre></div></li>
+<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code>PolarLicenseUI.mount({
+  appName: "My App",
+  onQuit: () =&gt; polarLicense.quit(),
+  onReleased: () =&gt; polarLicense.quit(),
+});</code></pre></div><p>Or build your own UI on <code>window.polarLicense</code>: <code>getStatus()</code>, <code>activate(key)</code>, <code>release()</code>, <code>getLaunchCheck()</code>.</p></li>
+</ol>
+<p>Reference: <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/electron-polar-license-package/docs/api.md">API</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/electron-polar-license-package/docs/frontend.md">drop-in UI</a></p>
+
+<h2 id="status">The status your UI gets</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Field table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>licensed</code></td><td>This computer may run the app</td></tr><tr><td><code>kind</code></td><td><code>&quot;paid&quot;</code> or <code>&quot;trial&quot;</code> (from the key's benefit)</td></tr><tr><td><code>expiresAt</code>, <code>trialDaysLeft</code></td><td>Trial only: Polar's end date and whole days left</td></tr><tr><td><code>trialEnded</code></td><td>The trial had ended when the app started; show &quot;Your trial has ended&quot;</td></tr><tr><td><code>displayKey</code>, <code>label</code>, <code>activatedAt</code></td><td>Masked key, this computer's name, activation date</td></tr><tr><td><code>environment</code>, <code>configured</code></td><td>Sandbox or production; whether the IDs are filled in</td></tr></tbody></table></div>
+
+<nav class="pager" aria-label="Previous and next page"><a href="example-electron.html"><small>Previous</small>Electron example</a><a class="next" href="workers.html"><small>Next</small>Optional Workers</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

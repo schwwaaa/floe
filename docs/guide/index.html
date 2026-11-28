@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · polar-license</title>
+<meta name="description" content="What polar-license is, what is in the repository, and where to start.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Documentation</p>
+<h1>Overview</h1>
+<p class="lede">polar-license gives Tauri and Electron desktop apps everything that happens inside the app when you
+sell it with Polar license keys: activation, offline-safe launches, background checks, moving computers, recovery and free trials.</p>
+
+<h2>In one paragraph</h2>
+<p>A customer buys your app on Polar and gets a <strong>license key</strong>. The first time they open the app, it asks for
+the key and registers this computer with Polar as one <strong>activation</strong>. The app saves that in a small file,
+<code>license.json</code>, tied to this computer. From then on, every launch reads that file and starts immediately, with or
+without internet. While the app runs, it quietly asks Polar whether the key is still good. If Polar says a definite
+"no" (a refund, a revoke), the app keeps running and asks for a key the <em>next</em> time it opens.</p>
+
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-2"><svg class="dg" viewBox="0 0 900 380" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg"><title id="arch-t">Architecture: your app, Polar, and the optional Worker</title><desc id="arch-d">Your app talks to Polar's public license endpoints to activate, validate and deactivate. No secret is in the app. Optionally, a Cloudflare Worker that holds your Polar access token is called by the app only when Polar answers 'activation limit reached', to release this same computer's old activation.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box-strong" x="30" y="60" width="300" height="260" rx="16"/>
+<text class="label" x="54" y="92">YOUR APP</text>
+<text x="54" y="126">Tauri plugin or Electron package</text>
+<g class="small"><text x="54" y="160">activate · launch check · release</text>
+<text x="54" y="186">license.json (bound to this computer)</text>
+<text x="54" y="212">License required window · About</text></g>
+<rect class="box" x="54" y="238" width="252" height="56" rx="10"/>
+<text class="mono" x="70" y="264">license.json</text>
+<text class="small" x="70" y="283">key · activation · machine hash</text>
+
+<rect class="box-accent" x="570" y="30" width="300" height="150" rx="16"/>
+<text class="label" x="594" y="62">POLAR</text>
+<text x="594" y="94">Products · License Keys benefits</text>
+<g class="small"><text x="594" y="124">keys · activation limits · expiry</text>
+<text x="594" y="148">public customer-portal endpoints</text></g>
+
+<rect class="box" x="570" y="230" width="300" height="120" rx="16"/>
+<text class="label" x="594" y="262">WORKER (OPTIONAL)</text>
+<text x="594" y="292">Cloudflare, free plan</text>
+<text class="small" x="594" y="320">holds your access token</text>
+
+<path class="wire-accent" d="M330 120 H562" marker-end="url(#arr-a)" marker-start="url(#arr-a)"/>
+<text class="small" x="360" y="108">public endpoints, no secret</text>
+<path class="wire-dash" d="M330 280 H562" marker-end="url(#arr)"/>
+<text class="small" x="352" y="268">only on "limit reached"</text>
+<path class="wire" d="M720 230 V188" marker-end="url(#arr)"/>
+<text class="small" x="730" y="214">token stays here</text>
+</svg><figcaption id="fig-cap-2">Your app only uses Polar's public license endpoints, so no secret is ever inside it. The optional Worker holds your Polar access token and is only called to recover this same computer's activation.</figcaption></figure>
+
+<h2>What is in the repository</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Folder table"><table><thead><tr><th scope="col">Folder</th><th scope="col">What it is</th><th scope="col">Read</th></tr></thead><tbody><tr><td><code>packages/tauri-plugin-polar-license</code></td><td>Tauri v2 plugin: Rust crate, TypeScript API, drop-in UI</td><td><a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/README.md">README</a></td></tr><tr><td><code>packages/electron-polar-license-package</code></td><td>Electron npm package: core, preload, drop-in UI</td><td><a href="https://github.com/schwwaaa/polar-license/blob/main/packages/electron-polar-license-package/README.md">README</a></td></tr><tr><td><code>examples/tauri</code></td><td>A wgpu voxel renderer, licensed with its own <code>license.rs</code></td><td><a href="example-tauri.html">Tauri example</a></td></tr><tr><td><code>examples/electron</code></td><td>The same app ported to Electron + WebGPU, using the package</td><td><a href="example-electron.html">Electron example</a></td></tr><tr><td><code>workers/</code></td><td>Optional Cloudflare Workers: reclaim, key delivery</td><td><a href="workers.html">Workers</a></td></tr><tr><td><code>tools/mock-polar.py</code></td><td>A local stand-in for Polar that every test suite uses</td><td><a href="troubleshooting.html#tests">Tests</a></td></tr></tbody></table></div>
+
+<h2>Where to start</h2>
+<div class="grid c2">
+<div class="card"><h3>New to this?</h3><p>Read <a href="concepts.html">Concepts and definitions</a>, then follow <a href="polar-setup.html">Set up Polar</a> and run an example.</p></div>
+<div class="card"><h3>Want to see it working?</h3><p>The <a href="activation.html">activation walkthrough</a> shows every screen a customer sees, from real screenshots.</p></div>
+<div class="card"><h3>Adding it to your app?</h3><p><a href="integrate.html">Add it to your app</a> has the Tauri and Electron setup, side by side.</p></div>
+<div class="card"><h3>Something not working?</h3><p><a href="troubleshooting.html">Troubleshooting</a> maps each message to its cause and fix.</p></div>
+</div>
+
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="concepts.html"><small>Next</small>Concepts and definitions</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Polar · polar-license</title>
+<meta name="description" content="Create the paid product, the optional free trial product, and collect the IDs the app needs.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html" aria-current="page">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html" aria-current="page">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Set up</p>
+<h1>Set up Polar</h1>
+<p class="lede">Everything here happens in the Polar dashboard, in your browser. Do it in the <strong>sandbox</strong>
+(<code>sandbox.polar.sh</code>) for testing and again in <strong>production</strong> (<code>polar.sh</code>).</p>
+
+<div class="callout warn"><strong>Two Polars, two sets of IDs</strong><p>Sandbox and production share nothing. Keep both ID sets; the app picks one per build (<a href="concepts.html#environments">diagram</a>).</p></div>
+
+<h2 id="paid">1. The paid product</h2>
+<ol class="steps">
+<li><span class="where">Polar → Benefits → Create Benefit</span><p>Type <strong>License Keys</strong>. Turn on the <strong>activation limit</strong> (for example 1 computer).</p><p class="expect">A License Keys benefit with a limit. Without a limit, Polar refuses to activate its keys.</p></li>
+<li><span class="where">Polar → Products → New Product</span><p>Your app's paid product. Attach the License Keys benefit.</p></li>
+<li><span class="where">Optional: Benefits → Create Benefit → Custom</span><p>One per platform, with your download link in the private note (for example <code>[Download for macOS](https://…)</code>). Attach them to the product. They appear in Polar's confirmation email.</p></li>
+</ol>
+
+<h2 id="trial">2. The free trial product (optional)</h2>
+<ol class="steps">
+<li><span class="where">Benefits → Create Benefit → License Keys</span><p>Description <code>14-day trial key</code>. Turn on <strong>Expiration: 14 days</strong> and the <strong>activation limit: 1</strong>.</p></li>
+<li><span class="where">Products → New Product</span><p>Name it <code>… – Free Trial</code>, pricing <strong>Free</strong>. Attach the trial benefit and your download links.</p><p class="expect">Customers "buy" it for $0 and get the trial key and links in Polar's email.</p></li>
+<li><span class="where">Testing only</span><p>A second benefit with a <strong>1-day</strong> expiration on its own free product lets you see a trial end tomorrow. Don't shorten the real trial benefit: changing a benefit's expiration changes every key it already issued.</p></li>
+</ol>
+
+<h2 id="ids">3. Collect the IDs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="ID table"><table><thead><tr><th scope="col">ID</th><th scope="col">Where in Polar</th><th scope="col">Goes into</th></tr></thead><tbody><tr><td>Organization ID</td><td>Settings → General</td><td><code>organization_id</code> / <code>organizationId</code></td></tr><tr><td>Paid benefit ID</td><td>Benefits → your paid License Keys benefit → ID in the address bar</td><td><code>benefit_id</code> / <code>benefitId</code></td></tr><tr><td>Trial benefit ID</td><td>Benefits → your trial License Keys benefit</td><td><code>trial_benefit_id</code> / <code>trialBenefitId</code></td></tr></tbody></table></div>
+<p>These are <strong>benefit IDs, not keys</strong>. They identify which benefit a key came from, so they stay the same no matter how many keys you sell.</p>
+<div class="callout warn"><strong>Never change these after shipping</strong><p>The bundle identifier, organization ID and benefit IDs are part of every customer's saved license. Change one and every customer is asked for a key again.</p></div>
+
+<h2 id="test">4. Make a test purchase</h2>
+<p>In the sandbox, check out your product with the test card <code>4242 4242 4242 4242</code>. Sandbox emails only reach your organization's members, so read the key from the dashboard if it doesn't arrive. In production, use the free trial product or a 100% discount code.</p>
+<p>Full reference: <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/polar-setup.md">polar-setup.md</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/caveats.md">caveats.md</a></p>
+
+<nav class="pager" aria-label="Previous and next page"><a href="use-cases.html"><small>Previous</small>Use cases</a><a class="next" href="activation.html"><small>Next</small>License activation, step by step</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

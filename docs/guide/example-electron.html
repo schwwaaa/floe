@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron example · polar-license</title>
+<meta name="description" content="Run the Electron + WebGPU example and see how the Tauri app was ported.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html" aria-current="page">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html" aria-current="page">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Examples</p>
+<h1>Electron example</h1>
+<p class="lede"><code>examples/electron</code> is the same app, ported to Electron with a WebGPU renderer. Its licensing is the <code>electron-polar-license-package</code> from this repo, linked with a <code>file:</code> dependency.</p>
+
+<h2 id="port">How it was ported</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-9"><svg class="dg" viewBox="0 0 900 300" role="img" aria-labelledby="port-t port-d" xmlns="http://www.w3.org/2000/svg"><title id="port-t">How the Tauri app was ported to Electron</title><desc id="port-d">Left, the Tauri app: Rust commands, a native wgpu renderer window, and license.rs. Right, the Electron app: IPC handlers in the main process, a WebGPU renderer in a BrowserWindow with the same WGSL shaders, and the electron-polar-license-package. The license file format and the machine fingerprint are identical on both sides.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box" x="20" y="20" width="380" height="260" rx="16"/>
+<text class="label" x="44" y="52">TAURI (RUST)</text>
+<g><text x="44" y="94">#[tauri::command] fns</text><text x="44" y="146">wgpu renderer window</text><text x="44" y="198">license.rs / plugin</text><text x="44" y="250">reqwest</text></g>
+<rect class="box-accent" x="500" y="20" width="380" height="260" rx="16"/>
+<text class="label" x="524" y="52">ELECTRON (JAVASCRIPT)</text>
+<g><text x="524" y="94">ipcMain + preload bridge</text><text x="524" y="146">WebGPU in a BrowserWindow</text><text x="524" y="198">electron-polar-license-package</text><text x="524" y="250">net.fetch</text></g>
+<g class="small"><text x="450" y="80" text-anchor="middle">→</text><text x="450" y="132" text-anchor="middle">same .wgsl</text><text x="450" y="184" text-anchor="middle">same file + hash</text><text x="450" y="236" text-anchor="middle">→</text></g>
+</svg><figcaption id="fig-cap-9">wgpu is an implementation of WebGPU, so the renderer port is mostly renaming calls. The three WGSL shaders are used unchanged.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tauri table"><table><thead><tr><th scope="col">Tauri</th><th scope="col">Electron</th></tr></thead><tbody><tr><td><code>#[tauri::command]</code> functions</td><td>one <code>ipcMain</code> handler with the same command names</td></tr><tr><td><code>window.__TAURI__.core.invoke</code></td><td><code>window.native.invoke</code> from <code>electron/preload.js</code></td></tr><tr><td>native wgpu renderer window</td><td>a <code>BrowserWindow</code> drawing with WebGPU (<code>src/renderer/</code>)</td></tr><tr><td><code>license.rs</code></td><td><code>electron-polar-license-package</code>, set up with <code>setupPolarLicense()</code></td></tr><tr><td>Cargo features, debug vs release</td><td><code>app.isPackaged</code>, <code>POLAR_ENV</code> (dev only), <code>build-flags.json</code> (packaged)</td></tr></tbody></table></div>
+<p>Details that matter in practice (color format, frame pacing, background throttling, Linux WebGPU switches): <a href="https://github.com/schwwaaa/polar-license/blob/main/examples/electron/ELECTRON-PORT.md">ELECTRON-PORT.md</a>.</p>
+
+<h2 id="configure">1. Configure</h2>
+<div class="code" data-label="examples/electron/electron/license-config.js"><span class="file">examples/electron/electron/license-config.js</span><pre tabindex="0"><code>const SANDBOX = {
+  name: "sandbox",
+  apiBase: "https://sandbox-api.polar.sh",
+  organizationId: "PASTE-SANDBOX-ORGANIZATION-ID",
+  benefitId: "PASTE-SANDBOX-BENEFIT-ID",
+  trialBenefitId: "PASTE-SANDBOX-TRIAL-BENEFIT-ID", <span class="tok-c">// optional</span>
+  reclaimUrl: "",
+};</code></pre></div>
+
+<h2 id="run">2. Run it</h2>
+<ol class="steps">
+<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code>cd ~/Projects/polar-license/examples/electron</code></pre></div></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>npm install</code></pre></div><p class="expect">ends with <code>added … packages</code>; <code>node_modules/electron-polar-license-package</code> links to <code>packages/</code>.</p></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>npm run dev:metal:production</code></pre></div><p class="expect">this Terminal line, with your IDs read:<br><code>[license] using the PRODUCTION block: organizationId read (36 characters), benefitId read (36 characters), trialBenefitId read (36 characters) (optional)</code></p></li>
+<li><span class="where">In the app</span><p>Paste a key and click <strong>Activate</strong>.</p><p class="expect">the Activated popup, then the renderer window opens.</p></li>
+</ol>
+<div class="callout info"><strong>Which block?</strong><p><code>npm run dev:metal</code> reads the <strong>SANDBOX</strong> block. <code>dev:metal:production</code> and <code>npm run build</code> read <strong>PRODUCTION</strong>. <code>npm run build:sandbox</code> makes a packaged app that talks to the sandbox.</p></div>
+
+<h2 id="wiring">3. The wiring</h2>
+<div class="code" data-label="examples/electron/electron/main.js (excerpt)"><span class="file">examples/electron/electron/main.js (excerpt)</span><pre tabindex="0"><code>const license = setupPolarLicense({
+  production: config.PRODUCTION,
+  sandbox: config.SANDBOX,
+  useSandbox: environment.name === "sandbox",
+  supportContact: config.SUPPORT_CONTACT,
+  onLicensed: () =&gt; startRenderer(),
+});</code></pre></div>
+<p>This one call registers the license IPC commands and the package's preload (<code>window.polarLicense</code> in every page), reads <code>license.json</code>, and calls <code>onLicensed</code> when the app may start: at launch with no network, or right after an activation.</p>
+
+<h2 id="tests">4. Tests</h2>
+<ol class="steps">
+<li><span class="where">Regular Mac Terminal, in examples/electron</span><div class="code" data-label="command"><pre tabindex="0"><code>npm test</code></pre></div><p class="expect"><code>ℹ pass 6</code> and <code>ℹ fail 0</code>: the package loads and is this repo's copy with trial support, the config has the right shape, renderer commands are validated, the About menu is wired.</p></li>
+</ol>
+<p>The licensing scenarios themselves are the package's tests: <code>npm test</code> and <code>npm run test:electron</code> in <code>packages/electron-polar-license-package</code>.</p>
+
+<nav class="pager" aria-label="Previous and next page"><a href="example-tauri.html"><small>Previous</small>Tauri example</a><a class="next" href="integrate.html"><small>Next</small>Add it to your app</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

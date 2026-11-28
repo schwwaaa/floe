@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid and trial keys · polar-license</title>
+<meta name="description" content="How free trials work: classification by benefit, the end date, offline behavior, upgrading, and the exact rules.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html" aria-current="page">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html" aria-current="page">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Set up</p>
+<h1>Paid and trial keys</h1>
+<p class="lede">An optional second License Keys benefit, on a free product, issues trial keys that end on Polar's date. Everything else works exactly like a paid key.</p>
+
+<h2 id="classify">How the app tells them apart</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-7"><svg class="dg" viewBox="0 0 900 250" role="img" aria-labelledby="kind-t kind-d" xmlns="http://www.w3.org/2000/svg"><title id="kind-t">How a key is classified as paid or trial</title><desc id="kind-d">When a key is activated, Polar's reply says which benefit the key belongs to. If it is your paid benefit ID the key is Paid. If it is your trial benefit ID the key is Trial and carries Polar's end date. Anything else is another product: the app refuses it and gives the activation slot back. The text of the key, such as a TRIAL prefix, is never used.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box-strong" x="20" y="95" width="190" height="60" rx="12"/>
+<text x="40" y="131">Key is activated</text>
+<path class="wire" d="M210 125 H252" marker-end="url(#arr)"/>
+<rect class="box-accent" x="256" y="85" width="220" height="80" rx="12"/>
+<text x="276" y="117">Polar replies with</text>
+<text class="mono" x="276" y="143">benefit_id</text>
+<path class="wire" d="M476 110 L560 50" marker-end="url(#arr)"/>
+<path class="wire" d="M476 125 H560" marker-end="url(#arr)"/>
+<path class="wire" d="M476 140 L560 200" marker-end="url(#arr)"/>
+<rect class="box-ok" x="564" y="22" width="316" height="56" rx="10"/>
+<text x="582" y="46">= your paid benefit → Paid</text>
+<text class="small" x="582" y="67">no end date · works offline indefinitely</text>
+<rect class="box-warn" x="564" y="97" width="316" height="56" rx="10"/>
+<text x="582" y="121">= your trial benefit → Trial</text>
+<text class="small" x="582" y="142">saves Polar's expires_at</text>
+<rect class="box-bad" x="564" y="172" width="316" height="56" rx="10"/>
+<text x="582" y="196">anything else → refused</text>
+<text class="small" x="582" y="217">"for a different product"; slot given back</text>
+</svg><figcaption id="fig-cap-7">Paid or trial is decided by the benefit Polar reports. A TRIAL prefix on a key is only for people reading it.</figcaption></figure>
+
+<h2 id="timeline">A trial over time</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-8"><svg class="dg" viewBox="0 0 900 260" role="img" aria-labelledby="trial-t trial-d" xmlns="http://www.w3.org/2000/svg"><title id="trial-t">A 14-day trial over time</title><desc id="trial-d">Day 0: the trial key is activated and the app shows Your 14-day trial has started. Every launch counts down: day 10 shows 4 days left. The end date is day 14. A session that started before the end keeps running. The first launch on or after the end shows Your trial has ended, even offline. Entering a paid key at any point replaces the trial with a full license.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<line class="wire" x1="60" y1="130" x2="860" y2="130"/>
+<g class="guide"><line x1="60" y1="40" x2="60" y2="220"/><line x1="631" y1="40" x2="631" y2="220"/></g>
+<circle class="dot" cx="60" cy="130" r="7"/>
+<text class="label" x="60" y="36" text-anchor="start">DAY 0</text>
+<text x="60" y="170">Trial key activated</text>
+<text class="small" x="60" y="192">"Your 14-day trial has started"</text>
+<circle cx="468" cy="130" r="6" class="ok"/>
+<text class="label" x="468" y="36" text-anchor="middle">DAY 10</text>
+<text class="small" x="468" y="104" text-anchor="middle">"Trial — 4 days left"</text>
+<circle cx="631" cy="130" r="7" class="warn"/>
+<text class="label" x="631" y="36" text-anchor="middle">DAY 14 · END</text>
+<text class="small" x="631" y="104" text-anchor="middle">Polar's expires_at</text>
+<rect class="box-ok" x="400" y="150" width="300" height="30" rx="8"/>
+<text class="small" x="414" y="170">a running session crosses the end: keeps going</text>
+<circle cx="760" cy="130" r="7" class="bad"/>
+<text x="700" y="214">Next launch:</text>
+<text class="small" x="700" y="236">"Your trial has ended"</text>
+<path class="wire-accent" d="M150 230 C 300 252, 420 252, 560 236" marker-end="url(#arr-a)"/>
+<text class="small t-accent" x="160" y="222">paid key entered any time → Full license</text>
+</svg><figcaption id="fig-cap-8">The end date is compared with the moment the app launched, so a trial ends even offline and never in the middle of a session.</figcaption></figure>
+
+<h2 id="rules">Exact rules</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Situation table"><table><thead><tr><th scope="col">Situation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Trial key activated</td><td><code>kind: trial</code>, Polar's <code>expires_at</code> saved, days left counted from it</td></tr><tr><td>Launch before the end date</td><td>Licensed, no network needed</td></tr><tr><td>Launch on or after the end, online or offline</td><td>Gate: "Your trial has ended"</td></tr><tr><td>End date passes during a session</td><td>The session keeps running; gate at the next launch</td></tr><tr><td>Launch check: Polar says expired</td><td>Marked; next launch: "Your trial has ended"</td></tr><tr><td>You extend the trial in Polar</td><td>The launch check saves the new date; an ended computer can enter the same key again and keeps its activation</td></tr><tr><td>Paid key entered on a trial</td><td>Upgrade: the paid key is saved, the trial's activation is released</td></tr><tr><td>Typo or refused key on a trial</td><td>Error shown; the trial stays</td></tr><tr><td>Any key entered on a paid computer</td><td>No change</td></tr><tr><td>Trial key, but no trial benefit configured</td><td>"For a different product"; the slot is given back</td></tr></tbody></table></div>
+
+<h2 id="configure">Configure</h2>
+<p>Tauri plugin:</p>
+<div class="code" data-label="Tauri builder"><pre tabindex="0"><code>tauri_plugin_polar_license::Builder::new()
+    .production("PROD-ORG-ID", "PROD-PAID-BENEFIT-ID")
+    .production_trial("PROD-TRIAL-BENEFIT-ID")      <span class="tok-c">// optional</span>
+    .sandbox("SANDBOX-ORG-ID", "SANDBOX-PAID-BENEFIT-ID")
+    .sandbox_trial("SANDBOX-TRIAL-BENEFIT-ID")      <span class="tok-c">// optional</span></code></pre></div>
+<p>Electron package:</p>
+<div class="code" data-label="Electron setup"><pre tabindex="0"><code>setupPolarLicense({
+  production: production("PROD-ORG-ID", "PROD-PAID-BENEFIT-ID", { trialBenefitId: "PROD-TRIAL-BENEFIT-ID" }),
+  sandbox: sandbox("SANDBOX-ORG-ID", "SANDBOX-PAID-BENEFIT-ID", { trialBenefitId: "SANDBOX-TRIAL-BENEFIT-ID" }),
+  onLicensed: async () =&gt; { await startEngine(); },
+});</code></pre></div>
+<p>The examples use their config files: <code>trial_benefit_id</code> in <code>license_config.rs</code>, <code>trialBenefitId</code> in <code>license-config.js</code>. An empty value or a <code>PASTE-…</code> placeholder turns trials off.</p>
+
+<h2 id="caveats">Honest limits</h2>
+<ul>
+<li>The end is checked against the computer's clock. Offline, someone who sets their clock back can stretch a trial; whenever the computer is online, Polar's own check catches it.</li>
+<li>Each checkout of the free product issues a new trial key, so someone with several email addresses can take several trials.</li>
+<li>Neither affects paid keys. Treat a trial as a convenience for honest users, not as copy protection.</li>
+</ul>
+
+<nav class="pager" aria-label="Previous and next page"><a href="activation.html"><small>Previous</small>License activation, step by step</a><a class="next" href="example-tauri.html"><small>Next</small>Tauri example</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

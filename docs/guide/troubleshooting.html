@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · polar-license</title>
+<meta name="description" content="Each message or symptom, its cause, and the fix. Plus how to run the test suites.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Help</p>
+<h1>Troubleshooting</h1>
+<p class="lede">Find the message or symptom; the middle column says why it happens.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Symptom table"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>&quot;This build has no Polar IDs yet&quot;</td><td>The block this command reads still has <code>PASTE-</code> values</td><td><code>dev:metal</code> reads SANDBOX; <code>dev:metal:production</code> and <code>build</code> read PRODUCTION. Fill that block.</td></tr><tr><td>&quot;This license key is for a different product&quot; with a trial key</td><td>The trial benefit ID isn't set for that environment, or an older package without trials is installed</td><td>Set <code>trial_benefit_id</code> / <code>trialBenefitId</code>. Electron: the <code>[license] using the … block</code> Terminal line shows whether it was read.</td></tr><tr><td>&quot;That license key wasn't recognized&quot;</td><td>A sandbox key in a production build, or the reverse</td><td>Test builds say which Polar they use. Use a key from the same Polar.</td></tr><tr><td>&quot;Already activated on another computer&quot;</td><td>Every activation slot is used</td><td>Release this machine on the other computer, release it in Polar, or deploy the reclaim Worker.</td></tr><tr><td>Developer log: &quot;does not support activations&quot;</td><td>The benefit has no activation limit</td><td>Turn the activation limit on in Polar.</td></tr><tr><td>⌘V doesn't paste into the key field (macOS)</td><td>A custom menu without an Edit menu</td><td>Keep an Edit menu (the examples do).</td></tr><tr><td>Electron on Linux: no GPU adapter</td><td>Chromium doesn't enable WebGPU on Linux by default</td><td>The example's <code>main.js</code> adds the switches; <code>swiftshader</code> means a CPU fallback.</td></tr></tbody></table></div>
+
+<h2 id="tests">Run the test suites</h2>
+<p>From the repository root, in the regular Mac Terminal:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Command table"><table><thead><tr><th scope="col">Command</th><th scope="col">Runs</th><th scope="col">Expected end</th></tr></thead><tbody><tr><td><code>npm run test:tauri-plugin</code></td><td>34 Rust tests, including 24 customer scenarios</td><td><code>test result: ok. 24 passed</code></td></tr><tr><td><code>npm run test:electron-package</code></td><td>Node scenarios against <code>tools/mock-polar.py</code></td><td><code>ℹ pass 7</code></td></tr><tr><td><code>npm run test:electron-package:window</code></td><td>34 checks in real Electron windows</td><td><code>All Electron checks passed.</code></td></tr><tr><td><code>npm run test:examples:electron</code></td><td>The Electron example's wiring</td><td><code>ℹ pass 6</code></td></tr><tr><td><code>npm run test:examples:tauri</code></td><td>The Tauri example's scenarios (starts the mock)</td><td><code>test result: ok. 6 passed</code></td></tr><tr><td><code>npm run test:workers</code></td><td>Both Workers</td><td><code>ALL PASSED</code> twice</td></tr><tr><td><code>npm test</code></td><td>All of the above except the window test</td><td></td></tr></tbody></table></div>
+
+<h2 id="real">Testing with real Polar</h2>
+<p>One key covers the whole cycle: activate → relaunch → relaunch offline → release → activate again → disable (the next launch asks for a key) → re-enable → activate. <strong>Revoke only at the very end</strong>: in Polar a revoke is permanent. For trials, activate a key from a 1-day test trial and launch again the next day.</p>
+
+<nav class="pager" aria-label="Previous and next page"><a href="workers.html"><small>Previous</small>Optional Workers</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

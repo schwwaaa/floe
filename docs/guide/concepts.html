@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts and definitions · polar-license</title>
+<meta name="description" content="Plain-language definitions of every term: license key, benefit, activation, launch check, sandbox, trial and more, with diagrams.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html" aria-current="page">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html" aria-current="page">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Start here</p>
+<h1>Concepts and definitions</h1>
+<p class="lede">Every term used in these docs, in plain language. Polar's terms first, then this project's.</p>
+
+<h2 id="polar-terms">Polar's terms</h2>
+<dl class="defs">
+<dt>Product</dt><dd>What a customer buys (or gets for free) on Polar. It has a price and a list of benefits.</dd>
+<dt>Benefit</dt><dd>Something a customer receives with a product. polar-license uses two kinds: <strong>License Keys</strong> benefits (they issue keys) and optionally <strong>Custom</strong> benefits (a note, such as your download links, shown after purchase).</dd>
+<dt>Benefit ID</dt><dd>The unique ID of a benefit. Every key a License Keys benefit issues belongs to it. The app is configured with your benefit IDs; that's how it knows a key is for <em>this</em> app.</dd>
+<dt>License key</dt><dd>The string a customer pastes into your app. Issued by a License Keys benefit when someone checks out a product.</dd>
+<dt>Activation</dt><dd>Polar's record that a key is in use on one computer. The benefit's <strong>activation limit</strong> (for example 1) caps how many computers can use a key at once.</dd>
+<dt>Expiration</dt><dd>An optional setting on a License Keys benefit. Each key gets an end date (<code>expires_at</code>) N days after checkout. Used for trials.</dd>
+<dt>Revoke / disable</dt><dd>Two ways to turn a key off in Polar. <strong>Disable</strong> is reversible. <strong>Revoke</strong> is permanent (observed in testing; Polar's docs don't say so).</dd>
+<dt>Sandbox / production</dt><dd>Two separate Polars. The sandbox uses test cards and fake money. They share nothing: different organizations, benefit IDs and keys.</dd>
+<dt>Organization ID</dt><dd>Your Polar organization's ID (Settings → General). Different in sandbox and production.</dd>
+<dt>Access token</dt><dd>A secret for Polar's organization API. Only the optional Worker uses it. <strong>Never put it in an app.</strong></dd>
+</dl>
+
+<h2 id="project-terms">This project's terms</h2>
+<dl class="defs">
+<dt>License file</dt><dd><code>license.json</code> in the app's data folder: the key, the activation ID, the environment, the benefit, this computer's name and fingerprint, and for a trial its end date.</dd>
+<dt>Fingerprint</dt><dd>A SHA-256 hash of the operating system's machine ID. Stored in the license file and with the activation in Polar. A copied license file doesn't work on another computer because the hash differs. The raw ID is never sent.</dd>
+<dt>Gate</dt><dd>The <strong>License required</strong> window. Your app's real work (a renderer, an engine) starts only after the license is valid.</dd>
+<dt>Launch check</dt><dd>A background question to Polar at each launch: "is this activation still valid?". It never blocks; only a definite answer changes anything, and only from the next launch.</dd>
+<dt>Release this machine</dt><dd>Frees this computer's activation in Polar so the key can be used on another computer.</dd>
+<dt>Reclaim</dt><dd>Releasing <em>this same computer's</em> old activation after its license file was lost (reinstall, wiped app data). Done by the optional Worker.</dd>
+<dt>Paid key / trial key</dt><dd>Which of your two License Keys benefits a key belongs to. Paid keys never expire; trial keys end on Polar's date. Decided by the benefit, never by the key's text.</dd>
+<dt>Activated popup</dt><dd>The confirmation after a key is accepted: "Thank you!" or "Your 14-day trial has started".</dd>
+<dt>About window</dt><dd>Opened from the app menu (macOS) or Help menu (Windows, Linux): the version, the license type and days left, key, computer and last check.</dd>
+</dl>
+
+<h2 id="lifecycle">The lifecycle</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-3"><svg class="dg" viewBox="0 0 900 300" role="img" aria-labelledby="life-t life-d" xmlns="http://www.w3.org/2000/svg"><title id="life-t">License lifecycle on one computer</title><desc id="life-d">Step 1, first launch: the License required window asks for the key, the app activates it with Polar once, and saves license.json. Step 2, every later launch: the app reads license.json and starts immediately with no network. Step 3, in the background during that launch: the app asks Polar whether the activation is still valid. Valid or offline changes nothing. A definite 'gone' takes effect at the next launch, never during the running session.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<line class="guide" x1="0" y1="150" x2="900" y2="150"/>
+<rect class="box" x="20" y="40" width="260" height="210" rx="16"/>
+<text class="label" x="42" y="72">1 · FIRST LAUNCH</text>
+<text x="42" y="106">Paste the key</text>
+<g class="small"><text x="42" y="134">Polar records an activation</text>
+<text x="42" y="158">for this computer</text>
+<text x="42" y="190">license.json is saved</text></g>
+<text class="small t-accent" x="42" y="226">network: once</text>
+
+<rect class="box-ok" x="320" y="40" width="260" height="210" rx="16"/>
+<text class="label" x="342" y="72">2 · EVERY LAUNCH</text>
+<text x="342" y="106">Read license.json</text>
+<g class="small"><text x="342" y="134">match: computer, environment,</text>
+<text x="342" y="158">benefit, not revoked, trial</text>
+<text x="342" y="182">not ended</text></g>
+<text class="small t-ok" x="342" y="226">network: none · starts instantly</text>
+
+<rect class="box" x="620" y="40" width="260" height="210" rx="16"/>
+<text class="label" x="642" y="72">3 · IN THE BACKGROUND</text>
+<text x="642" y="106">Ask Polar: still valid?</text>
+<g class="small"><text x="642" y="138">valid → nothing changes</text>
+<text x="642" y="162">offline/unclear → nothing changes</text>
+<text x="642" y="186">gone → gate at NEXT launch</text></g>
+<text class="small t-warn" x="642" y="226">never interrupts the session</text>
+
+<path class="wire-accent" d="M282 145 H314" marker-end="url(#arr-a)"/>
+<path class="wire-accent" d="M582 145 H614" marker-end="url(#arr-a)"/>
+</svg><figcaption id="fig-cap-3">The three moments. Text equivalent: activation once; every launch reads the file with no network; the background check only acts on a definite answer from Polar, at the next launch.</figcaption></figure>
+
+<h2 id="launch">What happens at each launch</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-4"><svg class="dg" viewBox="0 0 900 360" role="img" aria-labelledby="launch-t launch-d" xmlns="http://www.w3.org/2000/svg"><title id="launch-t">What happens at launch</title><desc id="launch-d">At launch the app reads license.json. If there is no valid file for this computer, environment and benefit, it shows the License required window. If the saved key was revoked, it shows the window marked Deactivated. If it is a trial whose end date is at or before this launch, it shows the window saying Your trial has ended. Otherwise the app starts, and the background check runs.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box-strong" x="20" y="150" width="170" height="60" rx="12"/>
+<text x="40" y="186">App launches</text>
+<path class="wire" d="M190 180 H228" marker-end="url(#arr)"/>
+<rect class="box" x="232" y="140" width="190" height="80" rx="12"/>
+<text x="250" y="172">license.json for</text>
+<text x="250" y="196">this computer?</text>
+<path class="wire" d="M327 140 V80 H470" marker-end="url(#arr)"/>
+<text class="small" x="340" y="72">no</text>
+<rect class="box-bad" x="474" y="50" width="300" height="60" rx="12"/>
+<text x="494" y="86">License required</text>
+<path class="wire" d="M422 180 H470" marker-end="url(#arr)"/>
+<text class="small" x="430" y="170">yes</text>
+<rect class="box" x="474" y="140" width="160" height="80" rx="12"/>
+<text x="492" y="172">Revoked?</text>
+<text class="small" x="492" y="196">(found by a check)</text>
+<path class="wire" d="M634 160 H670" marker-end="url(#arr)"/>
+<text class="small" x="638" y="150">yes</text>
+<rect class="box-bad" x="674" y="128" width="210" height="44" rx="10"/>
+<text x="690" y="156">Gate: Deactivated</text>
+<path class="wire" d="M554 220 V262" marker-end="url(#arr)"/>
+<text class="small" x="562" y="246">no</text>
+<rect class="box" x="474" y="266" width="160" height="80" rx="12"/>
+<text x="492" y="296">Trial ended?</text>
+<text class="small" x="492" y="320">end ≤ launch time</text>
+<path class="wire" d="M634 286 H670" marker-end="url(#arr)"/>
+<text class="small" x="638" y="276">yes</text>
+<rect class="box-warn" x="674" y="258" width="210" height="44" rx="10"/>
+<text x="690" y="286">Gate: Trial ended</text>
+<path class="wire" d="M634 326 H670" marker-end="url(#arr)"/>
+<text class="small" x="638" y="346">no</text>
+<rect class="box-ok" x="674" y="308" width="210" height="44" rx="10"/>
+<text x="690" y="336">Start the app ✓</text>
+</svg><figcaption id="fig-cap-4">The decision the app makes from the license file alone, before anything touches the network.</figcaption></figure>
+
+<h2 id="kinds">Paid or trial</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-5"><svg class="dg" viewBox="0 0 900 250" role="img" aria-labelledby="kind-t kind-d" xmlns="http://www.w3.org/2000/svg"><title id="kind-t">How a key is classified as paid or trial</title><desc id="kind-d">When a key is activated, Polar's reply says which benefit the key belongs to. If it is your paid benefit ID the key is Paid. If it is your trial benefit ID the key is Trial and carries Polar's end date. Anything else is another product: the app refuses it and gives the activation slot back. The text of the key, such as a TRIAL prefix, is never used.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box-strong" x="20" y="95" width="190" height="60" rx="12"/>
+<text x="40" y="131">Key is activated</text>
+<path class="wire" d="M210 125 H252" marker-end="url(#arr)"/>
+<rect class="box-accent" x="256" y="85" width="220" height="80" rx="12"/>
+<text x="276" y="117">Polar replies with</text>
+<text class="mono" x="276" y="143">benefit_id</text>
+<path class="wire" d="M476 110 L560 50" marker-end="url(#arr)"/>
+<path class="wire" d="M476 125 H560" marker-end="url(#arr)"/>
+<path class="wire" d="M476 140 L560 200" marker-end="url(#arr)"/>
+<rect class="box-ok" x="564" y="22" width="316" height="56" rx="10"/>
+<text x="582" y="46">= your paid benefit → Paid</text>
+<text class="small" x="582" y="67">no end date · works offline indefinitely</text>
+<rect class="box-warn" x="564" y="97" width="316" height="56" rx="10"/>
+<text x="582" y="121">= your trial benefit → Trial</text>
+<text class="small" x="582" y="142">saves Polar's expires_at</text>
+<rect class="box-bad" x="564" y="172" width="316" height="56" rx="10"/>
+<text x="582" y="196">anything else → refused</text>
+<text class="small" x="582" y="217">"for a different product"; slot given back</text>
+</svg><figcaption id="fig-cap-5">Polar's reply names the benefit; the app compares it with the two IDs you configured.</figcaption></figure>
+
+<h2 id="environments">Sandbox and production</h2>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-6"><svg class="dg" viewBox="0 0 900 230" role="img" aria-labelledby="envs-t envs-d" xmlns="http://www.w3.org/2000/svg"><title id="envs-t">Which Polar each command talks to</title><desc id="envs-d">Polar's sandbox and production share nothing: different organizations, benefit IDs and keys. Development runs use the SANDBOX block of the config; dev:metal:production and release builds use the PRODUCTION block. Each app has an explicit way to build a sandbox release for testing.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box" x="20" y="30" width="400" height="170" rx="16"/>
+<text class="label" x="44" y="62">SANDBOX · sandbox.polar.sh</text>
+<g class="mono"><text x="44" y="98">npm run dev:metal</text>
+<text x="44" y="126">tauri build --features polar-sandbox</text>
+<text x="44" y="154">npm run build:sandbox  (Electron)</text></g>
+<text class="small" x="44" y="184">test cards · fake money · its own IDs</text>
+<rect class="box-accent" x="480" y="30" width="400" height="170" rx="16"/>
+<text class="label" x="504" y="62">PRODUCTION · polar.sh</text>
+<g class="mono"><text x="504" y="98">npm run dev:metal:production</text>
+<text x="504" y="126">npm run build</text></g>
+<text class="small" x="504" y="184">real customers · real keys · its own IDs</text>
+<text class="small" x="450" y="120" text-anchor="middle">≠</text>
+</svg><figcaption id="fig-cap-6">Each app keeps both ID sets. A sandbox key in a production build is 'not recognized', and the reverse.</figcaption></figure>
+
+<nav class="pager" aria-label="Previous and next page"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="use-cases.html"><small>Next</small>Use cases</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases · polar-license</title>
+<meta name="description" content="Who polar-license is for, the problem in each case, and how it is solved.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html">Docs</a></li><li><a href="../guide/use-cases.html" aria-current="page">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html" aria-current="page">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html" aria-current="page">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Start here</p>
+<h1>Use cases</h1>
+<p class="lede">The rule behind every design decision: <strong>once a computer is activated, the app always starts.</strong> Here is what that means for different kinds of software.</p>
+
+<h2 id="live">Live performance, VJ and show control</h2>
+<p><strong>The problem.</strong> A projector rig in a club, a theater or a festival tent often has no internet, or a captive Wi-Fi login page. A license check that fails, or a refund processed during the show, would stop the output on a screen in front of an audience.</p>
+<p><strong>How it's solved.</strong> Launches never touch the network: the app starts from <code>license.json</code>. The background check treats a login page, a timeout or an outage as "no answer" and changes nothing. A revocation found during a show is applied at the next launch. The example apps are live-video renderers for this reason.</p>
+
+<h2 id="audio">Audio and music tools</h2>
+<p><strong>The problem.</strong> Musicians move between a home studio, a laptop on tour and a new computer. Support tickets about "key already in use" are the most common licensing pain.</p>
+<p><strong>How it's solved.</strong> <strong>Release this machine</strong> in the app frees the slot, so the customer moves the key without writing to you. If a laptop was wiped, the optional Worker lets that same computer recover its own activation automatically, and never another computer's.</p>
+
+<h2 id="creative">Creative tools sold to individuals</h2>
+<p><strong>The problem.</strong> One key per person and a fair way to move computers is all the policy needed, but building activation, storage, revocation and messages from scratch takes weeks and is easy to get wrong.</p>
+<p><strong>How it's solved.</strong> A drop-in UI (gate, activated popup, license panel) and customer-ready messages for every case: typo, key for another product, in use elsewhere, deactivated, expired, offline.</p>
+
+<h2 id="kiosk">Installations and kiosks</h2>
+<p><strong>The problem.</strong> Machines that run unattended for months, often on networks you don't control.</p>
+<p><strong>How it's solved.</strong> Activate during setup with a paid key. Paid keys never expire and launches never need Polar again. The file is bound to the machine, so cloning a disk image to another machine doesn't spread the license.</p>
+
+<h2 id="trials">Free trials</h2>
+<p><strong>The problem.</strong> You want people to try the full app for two weeks, then buy, without building trial servers or timers that a user can reset.</p>
+<p><strong>How it's solved.</strong> A free Polar product hands out a trial key whose end date Polar sets. The app shows "Your 14-day trial has started", counts down in About, and at the first launch after the end shows "Your trial has ended", even offline. Pasting a paid key upgrades in place. <a href="trials.html">Paid and trial keys →</a></p>
+
+<h2 id="devtools">Indie developers and two frameworks</h2>
+<p><strong>The problem.</strong> Shipping both a Tauri and an Electron app means licensing twice, and two implementations drift apart.</p>
+<p><strong>How it's solved.</strong> One repository with the same behavior in both: identical license file format and machine fingerprint, the same messages, tested against the same fake Polar.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Situation table"><table><thead><tr><th scope="col">Situation</th><th scope="col">What the customer experiences</th></tr></thead><tbody><tr><td>No internet at the venue</td><td>The app starts as usual.</td></tr><tr><td>Captive Wi-Fi page or Polar outage at launch</td><td>The app starts; the check says it couldn't confirm, and nothing changes.</td></tr><tr><td>You refund or revoke a key</td><td>The running session continues; the next launch asks for a key.</td></tr><tr><td>New computer</td><td>Release this machine on the old one, activate on the new one.</td></tr><tr><td>Reinstalled the OS or app</td><td>Paste the key again; with the Worker, it recovers its own activation.</td></tr><tr><td>Trial ends</td><td>The next launch says "Your trial has ended"; a paid key unlocks it again.</td></tr></tbody></table></div>
+
+<nav class="pager" aria-label="Previous and next page"><a href="concepts.html"><small>Previous</small>Concepts and definitions</a><a class="next" href="polar-setup.html"><small>Next</small>Set up Polar</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

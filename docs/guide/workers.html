@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optional Workers · polar-license</title>
+<meta name="description" content="The reclaim Worker and the key-delivery Worker: what they do, why they need a server, and how to deploy.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+</div></header>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html" aria-current="page">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<details class="docs-menu"><summary>Documentation menu</summary><div class="sidebar-inner"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html" aria-current="page">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></details>
+<article class="doc">
+
+<p class="eyebrow">Your app</p>
+<h1>Optional Workers</h1>
+<p class="lede">Two small Cloudflare Workers on the free plan. The app works without them; they remove the two most common support tickets.</p>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-10"><svg class="dg" viewBox="0 0 900 280" role="img" aria-labelledby="workers-t workers-d" xmlns="http://www.w3.org/2000/svg"><title id="workers-t">The two optional Workers</title><desc id="workers-d">The reclaim Worker answers one question for the app: when Polar says activation limit reached, it releases only the activations whose stored machine hash equals this computer's, so the same computer can activate again. The key-delivery Worker does that too, and also shows the buyer their key on a thanks page after checkout and can email keys to the address that bought them.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<rect class="box" x="20" y="30" width="420" height="220" rx="16"/>
+<text class="label" x="44" y="62">workers/reclaim</text>
+<text x="44" y="96">POST /api/reclaim</text>
+<g class="small"><text x="44" y="126">1. key valid and one of your benefits?</text>
+<text x="44" y="150">2. list the key's activations (token)</text>
+<text x="44" y="174">3. release only meta.machine == this computer</text></g>
+<text class="small t-ok" x="44" y="222">other computers are never touched</text>
+<rect class="box-accent" x="460" y="30" width="420" height="220" rx="16"/>
+<text class="label" x="484" y="62">workers/key-delivery</text>
+<g class="mono"><text x="484" y="96">/thanks?checkout_id=…</text>
+<text x="484" y="122">/keys</text>
+<text x="484" y="148">/api/reclaim</text></g>
+<g class="small"><text x="484" y="182">key page after checkout · key emails (Resend)</text>
+<text x="484" y="206">+ the same reclaim logic</text></g>
+</svg><figcaption id="fig-cap-10">Why a server at all: listing a key's activations needs your Polar access token, and that token must never be inside an app.</figcaption></figure>
+
+<h2 id="reclaim">Reclaim: a computer gets its own activation back</h2>
+<p>When a computer loses its license file (reinstall, wiped app data), Polar still counts its old activation, and the customer is told the key is "already activated on another computer". With a reclaim address configured, the app asks the Worker to release activations on that key whose stored machine hash equals <em>this</em> computer's, then activates again. Another computer's activation is never touched, and revoked or expired keys are never reclaimed.</p>
+
+<h2 id="delivery">Key delivery: buyers always get their key</h2>
+<p><code>workers/key-delivery</code> adds a <code>/thanks</code> page after checkout (the key, copy, download, email me), and a <code>/keys</code> page that emails every key bought with an address to that address. It also serves <code>/api/reclaim</code>, so one Worker covers both.</p>
+
+<h2 id="deploy">Deploy</h2>
+<ol class="steps">
+<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code>cd ~/Projects/polar-license/workers/key-delivery</code></pre></div></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>cp config.env.example config.env</code></pre></div><p>Fill in your Cloudflare account ID, the Polar API base, organization ID and <code>POLAR_BENEFIT_IDS</code>, comma-separated, paid <strong>and</strong> trial: <code>"PAID-ID,TRIAL-ID"</code>.</p></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>./deploy.sh</code></pre></div><p>It asks for your Cloudflare and Polar tokens (typing is hidden) and prints the Worker's address.</p></li>
+<li><span class="where">Your app's config</span><p>Put that address in <code>reclaim_url</code> / <code>reclaimUrl</code>.</p></li>
+</ol>
+<p>Full guides: <a href="https://github.com/schwwaaa/polar-license/blob/main/workers/key-delivery/README.md">key delivery</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/worker.md">reclaim</a></p>
+
+<nav class="pager" aria-label="Previous and next page"><a href="integrate.html"><small>Previous</small>Add it to your app</a><a class="next" href="troubleshooting.html"><small>Next</small>Troubleshooting</a></nav>
+</article></main></div>
+<footer class="site-footer"><div class="wrap">
+<p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
+<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
