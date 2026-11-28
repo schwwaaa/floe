@@ -7,7 +7,7 @@
 <meta name="description" content="Install and configure the Tauri plugin or the Electron package in your own app.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body class="">
@@ -28,46 +28,18 @@
 
 <h2 id="tauri">Tauri v2</h2>
 <ol class="steps">
-<li><span class="where">src-tauri/Cargo.toml</span><div class="code" data-label="Cargo dependency"><pre tabindex="0"><code>[dependencies]
-tauri-plugin-polar-license = { git = "{REPO}" }</code></pre></div><p>Cargo finds the crate inside the repository by name.</p></li>
-<li><span class="where">src-tauri/src/main.rs</span><div class="code" data-label="Tauri builder"><pre tabindex="0"><code>tauri::Builder::default()
-    .plugin(
-        tauri_plugin_polar_license::Builder::new()
-            .production("POLAR-ORG-ID", "LICENSE-KEYS-BENEFIT-ID")
-            .production_trial("TRIAL-BENEFIT-ID")        <span class="tok-c">// optional</span>
-            .sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID")
-            .use_sandbox(cfg!(debug_assertions))
-            .support_contact("support@yourapp.com")
-            .on_licensed(|app| open_main_window(app))   <span class="tok-c">// runs once, on the main thread</span>
-            .build(),
-    )</code></pre></div></li>
-<li><span class="where">src-tauri/capabilities/default.json</span><div class="code" data-label="capability"><pre tabindex="0"><code>{ "identifier": "default", "windows": ["main"], "permissions": ["core:default", "polar-license:default"] }</code></pre></div></li>
-<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code>PolarLicenseUI.mount({
-  appName: "My App",
-  appVersion: "1.0.0",                 <span class="tok-c">// shown in the panel</span>
-  onReleased: () =&gt; quitApp(),
-});
-<span class="tok-c">// The panel doubles as your About window:</span>
-aboutMenuItem.onclick = () =&gt; PolarLicenseUI.openPanel();</code></pre></div><p>Copy <code>ui/polar-license.js</code> and <code>.css</code> from the plugin. Set <code>"withGlobalTauri": true</code> or pass <code>{ invoke }</code>.</p></li>
+<li><span class="where">src-tauri/Cargo.toml</span><div class="code" data-label="Cargo dependency"><pre tabindex="0"><code><span class="ln">[dependencies]</span><span class="ln">tauri-plugin-polar-license = { git = "{REPO}" }</span></code></pre></div><p>Cargo finds the crate inside the repository by name.</p></li>
+<li><span class="where">src-tauri/src/main.rs</span><div class="code" data-label="Tauri builder"><pre tabindex="0"><code><span class="ln">tauri::Builder::default()</span><span class="ln">    .plugin(</span><span class="ln">        tauri_plugin_polar_license::Builder::new()</span><span class="ln">            .production("POLAR-ORG-ID", "LICENSE-KEYS-BENEFIT-ID")</span><span class="ln">            .production_trial("TRIAL-BENEFIT-ID")        <span class="tok-c">// optional</span></span><span class="ln">            .sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID")</span><span class="ln">            .use_sandbox(cfg!(debug_assertions))</span><span class="ln">            .support_contact("support@yourapp.com")</span><span class="ln">            .on_licensed(|app| open_main_window(app))   <span class="tok-c">// runs once, on the main thread</span></span><span class="ln">            .build(),</span><span class="ln">    )</span></code></pre></div></li>
+<li><span class="where">src-tauri/capabilities/default.json</span><div class="code" data-label="capability"><pre tabindex="0"><code><span class="ln">{ "identifier": "default", "windows": ["main"], "permissions": ["core:default", "polar-license:default"] }</span></code></pre></div></li>
+<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code><span class="ln">PolarLicenseUI.mount({</span><span class="ln">  appName: "My App",</span><span class="ln">  appVersion: "1.0.0",                 <span class="tok-c">// shown in the panel</span></span><span class="ln">  onReleased: () =&gt; quitApp(),</span><span class="ln">});</span><span class="ln"><span class="tok-c">// The panel doubles as your About window:</span></span><span class="ln">aboutMenuItem.onclick = () =&gt; PolarLicenseUI.openPanel();</span></code></pre></div><p>Copy <code>ui/polar-license.js</code> and <code>.css</code> from the plugin. Set <code>"withGlobalTauri": true</code> or pass <code>{ invoke }</code>.</p></li>
 </ol>
 <p>Reference: <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/rust-api.md">Rust API</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/frontend.md">front end</a></p>
 
 <h2 id="electron">Electron</h2>
 <ol class="steps">
-<li><span class="where">Your app's folder, regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code>npm install ~/Projects/polar-license/packages/electron-polar-license-package</code></pre></div><p>Not on npm yet; npm records it as a <code>file:</code> dependency and links it.</p></li>
-<li><span class="where">Main file, before app.whenReady()</span><div class="code" data-label="Electron setup"><pre tabindex="0"><code>const { setupPolarLicense, production, sandbox } = require("electron-polar-license-package");
-
-setupPolarLicense({
-  production: production("PROD-ORG-ID", "PROD-BENEFIT-ID", { trialBenefitId: "PROD-TRIAL-BENEFIT-ID" }),
-  sandbox: sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID"),
-  supportContact: "support@example.com",
-  onLicensed: async () =&gt; { await startEngine(); },   <span class="tok-c">// runs once</span>
-});</code></pre></div></li>
-<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code>PolarLicenseUI.mount({
-  appName: "My App",
-  onQuit: () =&gt; polarLicense.quit(),
-  onReleased: () =&gt; polarLicense.quit(),
-});</code></pre></div><p>Or build your own UI on <code>window.polarLicense</code>: <code>getStatus()</code>, <code>activate(key)</code>, <code>release()</code>, <code>getLaunchCheck()</code>.</p></li>
+<li><span class="where">Your app's folder, regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">npm install ~/Projects/polar-license/packages/electron-polar-license-package</span></code></pre></div><p>Not on npm yet; npm records it as a <code>file:</code> dependency and links it.</p></li>
+<li><span class="where">Main file, before app.whenReady()</span><div class="code" data-label="Electron setup"><pre tabindex="0"><code><span class="ln">const { setupPolarLicense, production, sandbox } = require("electron-polar-license-package");</span><span class="ln"> </span><span class="ln">setupPolarLicense({</span><span class="ln">  production: production("PROD-ORG-ID", "PROD-BENEFIT-ID", { trialBenefitId: "PROD-TRIAL-BENEFIT-ID" }),</span><span class="ln">  sandbox: sandbox("SANDBOX-ORG-ID", "SANDBOX-BENEFIT-ID"),</span><span class="ln">  supportContact: "support@example.com",</span><span class="ln">  onLicensed: async () =&gt; { await startEngine(); },   <span class="tok-c">// runs once</span></span><span class="ln">});</span></code></pre></div></li>
+<li><span class="where">Your page</span><div class="code" data-label="drop-in UI"><pre tabindex="0"><code><span class="ln">PolarLicenseUI.mount({</span><span class="ln">  appName: "My App",</span><span class="ln">  onQuit: () =&gt; polarLicense.quit(),</span><span class="ln">  onReleased: () =&gt; polarLicense.quit(),</span><span class="ln">});</span></code></pre></div><p>Or build your own UI on <code>window.polarLicense</code>: <code>getStatus()</code>, <code>activate(key)</code>, <code>release()</code>, <code>getLaunchCheck()</code>.</p></li>
 </ol>
 <p>Reference: <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/electron-polar-license-package/docs/api.md">API</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/electron-polar-license-package/docs/frontend.md">drop-in UI</a></p>
 

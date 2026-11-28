@@ -15,7 +15,9 @@
     var label = block.getAttribute('data-label') || 'code';
     btn.setAttribute('aria-label', 'Copy ' + label);
     btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(pre.innerText.replace(/\n$/, '')).then(function () {
+      var lines = pre.querySelectorAll('.ln');
+      var text = lines.length ? Array.prototype.map.call(lines, function (l) { return l.textContent.replace(/^ $/, ''); }).join('\n') : pre.innerText.replace(/\n$/, '');
+      navigator.clipboard.writeText(text).then(function () {
         btn.textContent = 'Copied';
         live.textContent = 'Copied ' + label + ' to the clipboard.';
         setTimeout(function () { btn.textContent = 'Copy'; }, 1600);

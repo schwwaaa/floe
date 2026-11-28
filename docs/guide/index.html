@@ -7,7 +7,7 @@
 <meta name="description" content="What polar-license is, what is in the repository, and where to start.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body class="">
@@ -34,7 +34,7 @@ the key and registers this computer with Polar as one <strong>activation</strong
 without internet. While the app runs, it quietly asks Polar whether the key is still good. If Polar says a definite
 "no" (a refund, a revoke), the app keeps running and asks for a key the <em>next</em> time it opens.</p>
 
-<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-2"><svg class="dg" viewBox="0 0 900 380" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg"><title id="arch-t">Architecture: your app, Polar, and the optional Worker</title><desc id="arch-d">Your app talks to Polar's public license endpoints to activate, validate and deactivate. No secret is in the app. Optionally, a Cloudflare Worker that holds your Polar access token is called by the app only when Polar answers 'activation limit reached', to release this same computer's old activation.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-2"><svg class="dg" viewBox="0 0 900 380" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg"><title id="arch-t">Architecture: your app, Polar, and the optional Worker</title><desc id="arch-d">Your app talks to Polar's public license endpoints to activate, validate and deactivate. No secret is in the app. Optionally, a Cloudflare Worker that holds your Polar access token is called by the app only when Polar answers 'activation limit reached', to release this same computer's old activation.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b7b7b"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
 <rect class="box-strong" x="30" y="60" width="300" height="260" rx="16"/>
 <text class="label" x="54" y="92">YOUR APP</text>
 <text x="54" y="126">Tauri plugin or Electron package</text>

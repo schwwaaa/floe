@@ -7,7 +7,7 @@
 <meta name="description" content="The reclaim Worker and the key-delivery Worker: what they do, why they need a server, and how to deploy.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body class="">
@@ -25,7 +25,7 @@
 <p class="eyebrow">Your app</p>
 <h1>Optional Workers</h1>
 <p class="lede">Two small Cloudflare Workers on the free plan. The app works without them; they remove the two most common support tickets.</p>
-<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-10"><svg class="dg" viewBox="0 0 900 280" role="img" aria-labelledby="workers-t workers-d" xmlns="http://www.w3.org/2000/svg"><title id="workers-t">The two optional Workers</title><desc id="workers-d">The reclaim Worker answers one question for the app: when Polar says activation limit reached, it releases only the activations whose stored machine hash equals this computer's, so the same computer can activate again. The key-delivery Worker does that too, and also shows the buyer their key on a thanks page after checkout and can email keys to the address that bought them.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-10"><svg class="dg" viewBox="0 0 900 280" role="img" aria-labelledby="workers-t workers-d" xmlns="http://www.w3.org/2000/svg"><title id="workers-t">The two optional Workers</title><desc id="workers-d">The reclaim Worker answers one question for the app: when Polar says activation limit reached, it releases only the activations whose stored machine hash equals this computer's, so the same computer can activate again. The key-delivery Worker does that too, and also shows the buyer their key on a thanks page after checkout and can email keys to the address that bought them.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b7b7b"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
 <rect class="box" x="20" y="30" width="420" height="220" rx="16"/>
 <text class="label" x="44" y="62">workers/reclaim</text>
 <text x="44" y="96">POST /api/reclaim</text>
@@ -50,9 +50,9 @@
 
 <h2 id="deploy">Deploy</h2>
 <ol class="steps">
-<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code>cd ~/Projects/polar-license/workers/key-delivery</code></pre></div></li>
-<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>cp config.env.example config.env</code></pre></div><p>Fill in your Cloudflare account ID, the Polar API base, organization ID and <code>POLAR_BENEFIT_IDS</code>, comma-separated, paid <strong>and</strong> trial: <code>"PAID-ID,TRIAL-ID"</code>.</p></li>
-<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code>./deploy.sh</code></pre></div><p>It asks for your Cloudflare and Polar tokens (typing is hidden) and prints the Worker's address.</p></li>
+<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">cd ~/Projects/polar-license/workers/key-delivery</span></code></pre></div></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">cp config.env.example config.env</span></code></pre></div><p>Fill in your Cloudflare account ID, the Polar API base, organization ID and <code>POLAR_BENEFIT_IDS</code>, comma-separated, paid <strong>and</strong> trial: <code>"PAID-ID,TRIAL-ID"</code>.</p></li>
+<li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">./deploy.sh</span></code></pre></div><p>It asks for your Cloudflare and Polar tokens (typing is hidden) and prints the Worker's address.</p></li>
 <li><span class="where">Your app's config</span><p>Put that address in <code>reclaim_url</code> / <code>reclaimUrl</code>.</p></li>
 </ol>
 <p>Full guides: <a href="https://github.com/schwwaaa/polar-license/blob/main/workers/key-delivery/README.md">key delivery</a> · <a href="https://github.com/schwwaaa/polar-license/blob/main/packages/tauri-plugin-polar-license/docs/worker.md">reclaim</a></p>

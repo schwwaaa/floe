@@ -7,7 +7,7 @@
 <meta name="description" content="Licensing for Tauri and Electron desktop apps sold with Polar.sh license keys: activate once, launch offline, never lock out mid-session. Free trials, recovery and docs.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="">
@@ -19,7 +19,7 @@
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
 <div>
-<p class="eyebrow">Polar.sh license keys · Tauri &amp; Electron</p>
+<p class="eyebrow"><span class="num">Polar.sh</span>License keys for Tauri &amp; Electron</p>
 <h1 id="hero-title">Sell your desktop app. Never lock out a paying customer.</h1>
 <p class="lede"><strong>polar-license</strong> is the part of licensing that happens <em>inside</em> your app.
 <a href="https://polar.sh">Polar</a> takes the payment and issues the key; polar-license activates it once per
@@ -35,17 +35,16 @@ computer, starts the app instantly from then on, online or offline, and catches 
 </div></section>
 
 <section class="band" aria-labelledby="problem-title"><div class="wrap">
-<p class="eyebrow">The problem</p>
-<h2 id="problem-title">License checks fail at the worst possible moment</h2>
+<div class="band-head"><div><p class="eyebrow"><span class="num">01</span>The problem</p><h2 id="problem-title">License checks fail at the worst possible moment</h2></div><p class="sub">A license check that phones home turns a dead Wi-Fi network, an outage or a refund into an app that won't open.</p></div>
 <div class="grid c2">
-<div class="card problem"><h3>Without it</h3><ul>
+<div class="card problem"><span class="k">WITHOUT IT</span><ul>
 <li>The app phones home at launch. No Wi-Fi in the venue, no app.</li>
 <li>A license server outage, a hotel login page or a proxy error looks like "invalid license".</li>
 <li>A refund or revocation kills the app mid-show.</li>
 <li>A customer reinstalls and is told their key is "in use on another computer". By their own computer.</li>
 <li>You write activation, storage, revocation and recovery yourself, twice if you ship Tauri and Electron.</li>
 </ul></div>
-<div class="card solution"><h3>With polar-license</h3><ul>
+<div class="card solution"><span class="k">WITH POLAR-LICENSE</span><ul>
 <li><strong>Activate once.</strong> After that, launches read a local file and start instantly, with no network.</li>
 <li><strong>Only a definite answer from Polar counts.</strong> Offline, outages and stray pages change nothing.</li>
 <li><strong>Revocations and ended trials apply at the next launch</strong>, never during a session.</li>
@@ -62,9 +61,8 @@ computer, starts the app instantly from then on, online or offline, and catches 
 </div></section>
 
 <section class="band" aria-labelledby="how-title"><div class="wrap">
-<p class="eyebrow">How it works</p>
-<h2 id="how-title">Three moments on every customer's computer</h2>
-<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-1"><svg class="dg" viewBox="0 0 900 300" role="img" aria-labelledby="life-t life-d" xmlns="http://www.w3.org/2000/svg"><title id="life-t">License lifecycle on one computer</title><desc id="life-d">Step 1, first launch: the License required window asks for the key, the app activates it with Polar once, and saves license.json. Step 2, every later launch: the app reads license.json and starts immediately with no network. Step 3, in the background during that launch: the app asks Polar whether the activation is still valid. Valid or offline changes nothing. A definite 'gone' takes effect at the next launch, never during the running session.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a6a6ae"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
+<div class="band-head"><div><p class="eyebrow"><span class="num">02</span>How it works</p><h2 id="how-title">Three moments on every customer's computer</h2></div><p class="sub">Activate once. Start from a local file every time after. Check with Polar in the background, and only act at the next launch.</p></div>
+<figure class="diagram" tabindex="0" aria-labelledby="fig-cap-1"><svg class="dg" viewBox="0 0 900 300" role="img" aria-labelledby="life-t life-d" xmlns="http://www.w3.org/2000/svg"><title id="life-t">License lifecycle on one computer</title><desc id="life-d">Step 1, first launch: the License required window asks for the key, the app activates it with Polar once, and saves license.json. Step 2, every later launch: the app reads license.json and starts immediately with no network. Step 3, in the background during that launch: the app asks Polar whether the activation is still valid. Valid or offline changes nothing. A definite 'gone' takes effect at the next launch, never during the running session.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b7b7b"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b61ff"/></marker></defs>
 <line class="guide" x1="0" y1="150" x2="900" y2="150"/>
 <rect class="box" x="20" y="40" width="260" height="210" rx="16"/>
 <text class="label" x="42" y="72">1 · FIRST LAUNCH</text>
@@ -97,8 +95,7 @@ computer, starts the app instantly from then on, online or offline, and catches 
 </div></section>
 
 <section class="band" aria-labelledby="uses-title"><div class="wrap">
-<p class="eyebrow">Use cases</p>
-<h2 id="uses-title">Built for software people rely on at work</h2>
+<div class="band-head"><div><p class="eyebrow"><span class="num">03</span>Use cases</p><h2 id="uses-title">Built for software people rely on at work</h2></div><p class="sub">Wherever an app has to open on the first try: on stage, in a studio, in a kiosk, on a trial.</p></div>
 <div class="grid c3">
 <div class="card"><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="32" height="20" rx="3"/><path d="M14 35h12M20 29v6"/><circle cx="20" cy="19" r="4"/></svg><h3>Live performance &amp; VJ</h3><p>A projector rig in a basement venue has no Wi-Fi. The app starts anyway, and a license check never stops a show.</p></div>
 <div class="card"><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22v-4M12 28V12M18 32V8M24 26V14M30 22v-4M36 20h-2"/></svg><h3>Audio and music tools</h3><p>Opens the same way at the session as at home. Moving to a new laptop is one click: Release this machine.</p></div>
@@ -111,8 +108,7 @@ computer, starts the app instantly from then on, online or offline, and catches 
 </div></section>
 
 <section class="band" aria-labelledby="see-title"><div class="wrap">
-<p class="eyebrow">What customers see</p>
-<h2 id="see-title">Clear screens at every step</h2>
+<div class="band-head"><div><p class="eyebrow"><span class="num">04</span>What customers see</p><h2 id="see-title">Clear screens at every step</h2></div><p class="sub">Real screenshots from the example apps: the License required window, the Activated popup, and a trial that ended.</p></div>
 <div class="shots">
 <figure class="shot"><img src="img/gate.webp" alt="License required window: Activate this machine, with status Not activated, this computer's name, the Polar server, a key field, and Activate and Quit buttons." width="464" loading="lazy" decoding="async"><figcaption>First launch: paste the key once.</figcaption></figure>
 <figure class="shot"><img src="img/popup-trial.webp" alt="Popup: Trial started. Your 14-day trial has started. License: Trial, 14 days left. Trial ends December 12, 2026." width="464" loading="lazy" decoding="async"><figcaption>A trial key: the days left and the end date.</figcaption></figure>
@@ -123,8 +119,7 @@ computer, starts the app instantly from then on, online or offline, and catches 
 </div></section>
 
 <section class="band" aria-labelledby="pick-title"><div class="wrap">
-<p class="eyebrow">Pick your framework</p>
-<h2 id="pick-title">Same behavior in Tauri and Electron</h2>
+<div class="band-head"><div><p class="eyebrow"><span class="num">05</span>Pick your framework</p><h2 id="pick-title">Same behavior in Tauri and Electron</h2></div><p class="sub">One license file format, one machine fingerprint, the same messages and the same tests.</p></div>
 <div class="grid c2">
 <div class="card"><span class="tag">Rust · Tauri v2</span><h3>tauri-plugin-polar-license</h3><p>A Tauri plugin: <code>Builder</code> with your Polar IDs, an <code>on_licensed</code> hook that starts your app, TypeScript bindings and a drop-in UI.</p><p><a href="guide/example-tauri.html">Tauri example</a> · <a href="guide/integrate.html#tauri">Add to your app</a></p></div>
 <div class="card"><span class="tag">JavaScript · Electron 35+</span><h3>electron-polar-license-package</h3><p>An npm package: one <code>setupPolarLicense()</code> call in the main process, <code>window.polarLicense</code> in every page, and the same drop-in UI.</p><p><a href="guide/example-electron.html">Electron example</a> · <a href="guide/integrate.html#electron">Add to your app</a></p></div>
