@@ -437,10 +437,10 @@ Each is used under its own license; see the crate pages.
 - **Date handling** (`expires_at`) uses Howard Hinnant's public-domain
   [`days_from_civil` / `civil_from_days` algorithms](https://howardhinnant.github.io/date_algorithms.html),
   so the Rust code needs no date crate.
-- **Fonts** on the website: [Archivo](https://github.com/Omnibus-Type/Archivo)
-  (The Archivo Project Authors) and [IBM Plex Mono](https://github.com/IBM/plex)
-  (IBM Corp.), both under the [SIL Open Font License 1.1](https://openfontlicense.org);
-  license texts in `public_website/fonts/`.
+- **Fonts** on the website: [Geist and Geist Mono](https://github.com/vercel/geist-font)
+  (Vercel, in collaboration with basement.studio), under the
+  [SIL Open Font License 1.1](https://openfontlicense.org); license text in
+  `public_website/fonts/OFL-Geist.txt`.
 - **Badges** by [Shields.io](https://shields.io).
 - **Logo** (`assets/logo.svg`): an original mark made for this project: an
   iceberg under the north star, with a keyhole in the ice below the
