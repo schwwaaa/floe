@@ -30,11 +30,11 @@ to the first frame:
 The renderer window and the GPU start **only once the license is valid**.
 
 All licensing comes from
-[`electron-polar-license-package`](https://github.com/schwwaaa/polar-license/tree/main/packages/electron-polar-license-package),
+[`electron-polar-license-package`](https://github.com/schwwaaa/floe/tree/main/packages/electron-polar-license-package),
 an npm package for Electron (Electron has no plugin system, so it's a
 package rather than a plugin like the Tauri version). This app is its
 reference implementation, and the Electron counterpart of
-[`tauri-plugin-polar-license-example`](https://github.com/schwwaaa/polar-license/tree/main/examples/tauri).
+[`tauri-plugin-polar-license-example`](https://github.com/schwwaaa/floe/tree/main/examples/tauri).
 
 ## Features
 
@@ -276,9 +276,9 @@ CPU rendering.
 
 ## Related
 
-- [`electron-polar-license-package`](https://github.com/schwwaaa/polar-license/tree/main/packages/electron-polar-license-package): the npm package this app runs on
-- [`tauri-plugin-polar-license`](https://github.com/schwwaaa/polar-license): the Tauri v2 plugin
-- [`tauri-plugin-polar-license-example`](https://github.com/schwwaaa/polar-license/tree/main/examples/tauri): this app in Tauri with a native wgpu renderer
+- [`electron-polar-license-package`](https://github.com/schwwaaa/floe/tree/main/packages/electron-polar-license-package): the npm package this app runs on
+- [`tauri-plugin-polar-license`](https://github.com/schwwaaa/floe): the Tauri v2 plugin
+- [`tauri-plugin-polar-license-example`](https://github.com/schwwaaa/floe/tree/main/examples/tauri): this app in Tauri with a native wgpu renderer
 
 ---
 

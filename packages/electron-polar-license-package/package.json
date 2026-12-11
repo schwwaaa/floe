@@ -6,7 +6,7 @@
   "author": "schwwaaa",
   "repository": {
     "type": "git",
-    "url": "https://github.com/schwwaaa/polar-license",
+    "url": "https://github.com/schwwaaa/floe",
     "directory": "packages/electron-polar-license-package"
   },
   "main": "index.js",

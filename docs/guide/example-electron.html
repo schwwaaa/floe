@@ -14,7 +14,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="bar">
 <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="32" height="32"><span>polar-license</span></a>
-<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/polar-license">GitHub</a></li></ul></nav>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guide/index.html" aria-current="page">Docs</a></li><li><a href="../guide/use-cases.html">Use cases</a></li><li><a href="https://github.com/schwwaaa/floe">GitHub</a></li></ul></nav>
 </div></header>
 <div class="docs">
 <nav class="sidebar" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="concepts.html">Concepts and definitions</a></li><li><a href="use-cases.html">Use cases</a></li></ul><h2>Set up</h2><ul><li><a href="polar-setup.html">Set up Polar</a></li><li><a href="activation.html">License activation, step by step</a></li><li><a href="trials.html">Paid and trial keys</a></li></ul><h2>Examples</h2><ul><li><a href="example-tauri.html">Tauri example</a></li><li><a href="example-electron.html" aria-current="page">Electron example</a></li></ul><h2>Your app</h2><ul><li><a href="integrate.html">Add it to your app</a></li><li><a href="workers.html">Optional Workers</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></nav>
@@ -37,14 +37,14 @@
 <g class="small"><text x="450" y="80" text-anchor="middle">→</text><text x="450" y="132" text-anchor="middle">same .wgsl</text><text x="450" y="184" text-anchor="middle">same file + hash</text><text x="450" y="236" text-anchor="middle">→</text></g>
 </svg><figcaption id="fig-cap-9">wgpu is an implementation of WebGPU, so the renderer port is mostly renaming calls. The three WGSL shaders are used unchanged.</figcaption></figure>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tauri table"><table><thead><tr><th scope="col">Tauri</th><th scope="col">Electron</th></tr></thead><tbody><tr><td><code>#[tauri::command]</code> functions</td><td>one <code>ipcMain</code> handler with the same command names</td></tr><tr><td><code>window.__TAURI__.core.invoke</code></td><td><code>window.native.invoke</code> from <code>electron/preload.js</code></td></tr><tr><td>native wgpu renderer window</td><td>a <code>BrowserWindow</code> drawing with WebGPU (<code>src/renderer/</code>)</td></tr><tr><td><code>license.rs</code></td><td><code>electron-polar-license-package</code>, set up with <code>setupPolarLicense()</code></td></tr><tr><td>Cargo features, debug vs release</td><td><code>app.isPackaged</code>, <code>POLAR_ENV</code> (dev only), <code>build-flags.json</code> (packaged)</td></tr></tbody></table></div>
-<p>Details that matter in practice (color format, frame pacing, background throttling, Linux WebGPU switches): <a href="https://github.com/schwwaaa/polar-license/blob/main/examples/electron/ELECTRON-PORT.md">ELECTRON-PORT.md</a>.</p>
+<p>Details that matter in practice (color format, frame pacing, background throttling, Linux WebGPU switches): <a href="https://github.com/schwwaaa/floe/blob/main/examples/electron/ELECTRON-PORT.md">ELECTRON-PORT.md</a>.</p>
 
 <h2 id="configure">1. Configure</h2>
 <div class="code" data-label="examples/electron/electron/license-config.js"><span class="file">examples/electron/electron/license-config.js</span><pre tabindex="0"><code><span class="ln">const SANDBOX = {</span><span class="ln">  name: "sandbox",</span><span class="ln">  apiBase: "https://sandbox-api.polar.sh",</span><span class="ln">  organizationId: "PASTE-SANDBOX-ORGANIZATION-ID",</span><span class="ln">  benefitId: "PASTE-SANDBOX-BENEFIT-ID",</span><span class="ln">  trialBenefitId: "PASTE-SANDBOX-TRIAL-BENEFIT-ID", <span class="tok-c">// optional</span></span><span class="ln">  reclaimUrl: "",</span><span class="ln">};</span></code></pre></div>
 
 <h2 id="run">2. Run it</h2>
 <ol class="steps">
-<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">cd ~/Projects/polar-license/examples/electron</span></code></pre></div></li>
+<li><span class="where">Regular Mac Terminal</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">cd ~/Projects/floe/examples/electron</span></code></pre></div></li>
 <li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">npm install</span></code></pre></div><p class="expect">ends with <code>added … packages</code>; <code>node_modules/electron-polar-license-package</code> links to <code>packages/</code>.</p></li>
 <li><span class="where">Same window</span><div class="code" data-label="command"><pre tabindex="0"><code><span class="ln">npm run dev:metal:production</span></code></pre></div><p class="expect">this Terminal line, with your IDs read:<br><code>[license] using the PRODUCTION block: organizationId read (36 characters), benefitId read (36 characters), trialBenefitId read (36 characters) (optional)</code></p></li>
 <li><span class="where">In the app</span><p>Paste a key and click <strong>Activate</strong>.</p><p class="expect">the Activated popup, then the renderer window opens.</p></li>
@@ -65,8 +65,8 @@
 </article></main></div>
 <footer class="site-footer"><div class="wrap">
 <p>polar-license · MIT OR Apache-2.0 · Not affiliated with Polar Software Inc.</p>
-<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/polar-license">Source</a></li>
-<li><a href="https://github.com/schwwaaa/polar-license/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/polar-license/blob/main/SECURITY.md">Security</a></li></ul>
+<ul><li><a href="../guide/index.html">Docs</a></li><li><a href="https://github.com/schwwaaa/floe">Source</a></li>
+<li><a href="https://github.com/schwwaaa/floe/blob/main/README.md#credits-and-attribution">Credits</a></li><li><a href="https://github.com/schwwaaa/floe/blob/main/SECURITY.md">Security</a></li></ul>
 </div></footer>
 <script src="../assets/site.js" defer></script>
 </body>

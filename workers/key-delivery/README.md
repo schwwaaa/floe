@@ -270,7 +270,7 @@ your **account ID**. It's not secret, so copy it for Part 4.
 #### 4.1 Terminal: go into the project folder (use your path)
 
 ```
-cd ~/Projects/polar-license/workers/key-delivery
+cd ~/Projects/floe/workers/key-delivery
 ```
 
 #### 4.2 Terminal: create your settings file from the template

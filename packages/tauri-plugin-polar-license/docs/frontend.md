@@ -103,7 +103,7 @@ npm install tauri-plugin-polar-license-api
 ```
 
 Not on npm yet: until then, install it from your copy of the repo,
-`npm install ~/Projects/polar-license/packages/tauri-plugin-polar-license`,
+`npm install ~/Projects/floe/packages/tauri-plugin-polar-license`,
 or use the drop-in UI (Option A), which needs no npm package.
 
 ```ts

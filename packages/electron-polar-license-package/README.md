@@ -14,7 +14,7 @@ without ever locking a paying customer out of their own software.**
 ---
 
 An **npm package for Electron**: the Electron counterpart of
-[tauri-plugin-polar-license](https://github.com/schwwaaa/polar-license),
+[tauri-plugin-polar-license](https://github.com/schwwaaa/floe),
 with the same Polar setup, the same user experience, the same `license.json`,
 the same machine fingerprint and the same reclaim Worker.
 
@@ -84,11 +84,11 @@ Full walkthrough: [docs/how-it-works.md](docs/how-it-works.md).
 ## Install
 
 Not published to npm yet. Install it from your copy of the
-[polar-license](https://github.com/schwwaaa/polar-license) repo, in your
+[polar-license](https://github.com/schwwaaa/floe) repo, in your
 app's folder:
 
 ```
-npm install ~/Projects/polar-license/packages/electron-polar-license-package
+npm install ~/Projects/floe/packages/electron-polar-license-package
 ```
 
 npm records it as a `file:` dependency and links it into `node_modules`.
@@ -222,7 +222,7 @@ written atomically (temp file, then rename).
 
 ## Example
 
-[electron-polar-license-example](https://github.com/schwwaaa/polar-license/tree/main/examples/electron):
+[electron-polar-license-example](https://github.com/schwwaaa/floe/tree/main/examples/electron):
 a WebGPU voxel renderer in Electron (the Tauri app's wgpu renderer ported
 to JavaScript, same WGSL shaders), licensed the same way.
 

@@ -102,12 +102,12 @@ build or the other way round, which shows "key wasn't found".
 Everything below happens in the **regular Mac Terminal app**, not a
 Claude Code session.
 
-**Step 1.** Clone or unzip the `polar-license` repo wherever your projects
+**Step 1.** Clone or unzip the `floe` repo wherever your projects
 live. Then move into its `examples/electron` folder (replace the path with
 yours):
 
 ```
-cd ~/Projects/polar-license/examples/electron
+cd ~/Projects/floe/examples/electron
 ```
 
 **Step 2.** Open `electron/license-config.js` in your editor. In the
@@ -381,7 +381,7 @@ The automated tests cover all of this against the local mock: the electron-polar
 Install the package and copy the wiring from this app:
 
 1. Install the package from your copy of this repo (it isn't on npm yet), from the other app's folder:
-   `npm install ~/Projects/polar-license/packages/electron-polar-license-package`
+   `npm install ~/Projects/floe/packages/electron-polar-license-package`
 2. Copy `electron/license-config.js` and fill in that app's IDs.
 3. In the main file, before `app.whenReady()`, call `setupPolarLicense()`
    the way `electron/main.js` does, with `onLicensed` starting whatever

@@ -250,12 +250,12 @@ build or the other way round, which shows "key wasn't found".
 Everything below happens in the **regular Mac Terminal app**, not a
 Claude Code session.
 
-**Step 1.** Clone or unzip the `polar-license` repo wherever your projects
+**Step 1.** Clone or unzip the `floe` repo wherever your projects
 live. Then move into its `examples/tauri` folder (replace the path with
 yours):
 
 ```
-cd ~/Projects/polar-license/examples/tauri
+cd ~/Projects/floe/examples/tauri
 ```
 
 **Step 2.** Open `src-tauri/src/license_config.rs` in your editor. In the
@@ -351,7 +351,7 @@ shows the popup again.
 Terminal window 1 (starts the stand-in Polar; leave it running):
 
 ```
-cd ~/Projects/polar-license
+cd ~/Projects/floe
 ```
 
 ```
@@ -361,7 +361,7 @@ python3 tools/mock-polar.py
 Terminal window 2:
 
 ```
-cd ~/Projects/polar-license/examples/tauri/src-tauri
+cd ~/Projects/floe/examples/tauri/src-tauri
 ```
 
 ```

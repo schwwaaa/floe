@@ -29,7 +29,7 @@ end, from checkout to the first frame:
 The renderer window and the GPU start **only once the license is valid**.
 
 It is the reference implementation for
-[`tauri-plugin-polar-license`](https://github.com/schwwaaa/polar-license).
+[`tauri-plugin-polar-license`](https://github.com/schwwaaa/floe).
 
 ## Features
 
@@ -220,7 +220,7 @@ All caveats, each with its impact: [DEVELOPER-GUIDE.md, section 6](DEVELOPER-GUI
 
 ## Related
 
-- [`tauri-plugin-polar-license`](https://github.com/schwwaaa/polar-license): the same licensing as a reusable Tauri v2 plugin
+- [`tauri-plugin-polar-license`](https://github.com/schwwaaa/floe): the same licensing as a reusable Tauri v2 plugin
 
 ---
 

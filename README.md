@@ -64,7 +64,7 @@ every test suite, and the project website.
 ## Repository layout
 
 ```
-polar-license/
+floe/
 ├── packages/
 │   ├── tauri-plugin-polar-license/      Tauri v2 plugin: Rust crate, TypeScript API, drop-in UI, docs
 │   └── electron-polar-license-package/  Electron npm package: core, preload, drop-in UI, docs
@@ -193,8 +193,8 @@ there:
 ### Get the code
 
 ```bash
-git clone https://github.com/schwwaaa/polar-license.git
-cd polar-license
+git clone https://github.com/schwwaaa/floe.git
+cd floe
 ```
 
 ### Use the Tauri plugin in your app
@@ -202,7 +202,7 @@ cd polar-license
 ```toml
 # src-tauri/Cargo.toml — Cargo finds the crate inside the repo by name
 [dependencies]
-tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/polar-license" }
+tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }
 ```
 
 Then follow [the plugin's quick start](packages/tauri-plugin-polar-license/README.md#quick-start):
@@ -215,7 +215,7 @@ The package isn't on npm yet. Install it from your copy of this repo, in
 your app's folder:
 
 ```bash
-npm install ~/Projects/polar-license/packages/electron-polar-license-package
+npm install ~/Projects/floe/packages/electron-polar-license-package
 ```
 
 Then follow [the package's quick start](packages/electron-polar-license-package/README.md#quick-start):

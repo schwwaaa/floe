@@ -86,7 +86,7 @@ benefit ID too. → [Trials](docs/trials.md)
 ```toml
 # src-tauri/Cargo.toml
 [dependencies]
-tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/polar-license" }
+tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }
 ```
 
 ```rust
