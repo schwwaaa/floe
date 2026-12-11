@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="polar-license logo" width="128" height="128">
+<img src="assets/logo.svg" alt="floe logo" width="128" height="128">
 
-# polar-license
+# floe
 
 **Licensing for Tauri and Electron desktop apps sold with
 [Polar.sh](https://polar.sh) license keys. Once a computer is activated,
@@ -19,7 +19,7 @@ the app always starts, online or offline.**
 
 ## What it is
 
-Polar handles checkout, taxes and license keys. **polar-license** handles
+Polar handles checkout, taxes and license keys. **floe** handles
 everything that happens inside your app: the activation screen, one
 activation per computer, launches that never wait on the network, a quiet
 background check that catches revoked keys, moving a key to a new computer,
@@ -31,6 +31,18 @@ failure you can't accept is a license check stopping the app during a
 show. So the rule is simple: **once a computer is activated, the app always
 starts.** Revocations and ended trials take effect at the *next* launch,
 never mid-session.
+
+### The name and the logo
+
+A **floe** is a sheet of floating ice. Like an iceberg, most of it sits
+below the waterline. That is the idea: **Polar** is the part above the
+water that everyone sees (the store, the checkout, the key), and **floe** is
+the larger part underneath, everything that happens inside your app. The
+logo draws exactly that: the north star (*polar*), the ice above the
+waterline, and below it the bigger mass holding a keyhole.
+
+floe brings the earlier, separate Tauri and Electron licensing repositories
+and their example apps together in one place.
 
 This repository holds the same licensing system for two desktop frameworks,
 with the same behavior, license file format and machine fingerprint:

@@ -1,5 +1,5 @@
 {
-  "name": "polar-license-monorepo",
+  "name": "floe-monorepo",
   "private": true,
   "description": "Polar.sh license keys for Tauri and Electron desktop apps: packages, examples, Workers and tools.",
   "license": "MIT OR Apache-2.0",
