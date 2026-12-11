@@ -89,9 +89,10 @@ floe/
 ├── tools/
 │   ├── mock-polar.py                    Local stand-in for Polar's license endpoints (all test suites use it)
 │   └── with-mock.mjs                    Runs a command with the mock started (used by npm scripts)
-├── docs/                                Project website (GitHub Pages): index.html, example.html, fonts
+├── public_website/                      Project website (Cloudflare, via wrangler.jsonc): index.html, example.html, fonts
 ├── assets/                              Logo (SVG, PNG)
 ├── package.json                         Repo-wide test scripts (no npm workspaces; see below)
+├── wrangler.jsonc                       Cloudflare config for the website (serves ./public_website)
 ├── CONTRIBUTING.md · SECURITY.md · LICENSE-MIT · LICENSE-APACHE
 ```
 
@@ -379,7 +380,7 @@ Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 | [Polar](https://polar.sh) | Checkout, taxes, products, License Keys benefits, the public customer-portal license endpoints (activate, validate, deactivate) and the organization API (Workers) |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/) | Hosting the optional reclaim and key-delivery Workers ([limits](https://developers.cloudflare.com/workers/platform/limits/), [pricing](https://developers.cloudflare.com/workers/platform/pricing/)) |
 | [Resend](https://resend.com) | Optional key emails from the key-delivery Worker |
-| [GitHub Pages](https://pages.github.com) | The project website in `docs/` |
+| [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) | The project website in `public_website/`, served as the `floe-website` Worker (`wrangler.jsonc`) |
 
 ### Polar documentation and source consulted
 
@@ -439,10 +440,11 @@ Each is used under its own license; see the crate pages.
 - **Fonts** on the website: [Archivo](https://github.com/Omnibus-Type/Archivo)
   (The Archivo Project Authors) and [IBM Plex Mono](https://github.com/IBM/plex)
   (IBM Corp.), both under the [SIL Open Font License 1.1](https://openfontlicense.org);
-  license texts in `docs/fonts/`.
+  license texts in `public_website/fonts/`.
 - **Badges** by [Shields.io](https://shields.io).
-- **Logo** (`assets/logo.svg`): an original mark made for this project, a
-  key whose bow holds a north star. Its monochrome, thin-line geometric
+- **Logo** (`assets/logo.svg`): an original mark made for this project: an
+  iceberg under the north star, with a keyhole in the ice below the
+  waterline (see "The name and the logo"). Its monochrome, thin-line geometric
   style is a nod to the look of Polar's [brand](https://polar.sh/brand);
   the mark itself, its accent color and its construction are not Polar's,
   and the project is not affiliated with Polar.
