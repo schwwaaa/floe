@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Drop-in UI: optional `onBuy` shows a "Get a key" button on the gate (wording key `buy`). Contributed from FRED.
 - `Builder::check_every_days(n)` (`Config::check_interval`) and `Licensing::check_due()`: the background launch check runs only when Polar hasn't confirmed the license for `n` days. Default `0` keeps checking at every launch. The license file gains an optional `checked_at` field; existing files load unchanged. Contributed from FRED's copy of the plugin.
 - `tests/sparing_check.rs`.
 

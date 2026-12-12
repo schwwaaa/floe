@@ -47,6 +47,7 @@ PolarLicenseUI.mount({
   appName: 'Voxel Feedback Volume',  // used in the gate title and panel header
   onLicensed: (status) => startUi(), // licensed at launch, or right after activation
   onReleased: () => quitApp(),       // after "Release this machine" (1.2 s after success)
+  onBuy: () => openStore(),          // optional: shows a "Get a key" button on the gate (e.g. open your checkout page)
   onQuit: () => quitApp(),           // optional: shows a Quit button on the gate
   appVersion: '1.2.0',               // optional: a Version row in the panel
   confirmActivation: true,           // optional: false skips the "Activated" popup
@@ -67,7 +68,7 @@ Other calls: `PolarLicenseUI.openPanel()`, `closePanel()`,
 ### Wording overrides (`text`)
 
 `gateEyebrow`, `gateTitle`, `gateBody`, `activate`, `activating`,
-`contacting`, `quit`, `panelTitle`, `release`, `releaseConfirm`,
+`contacting`, `buy`, `quit`, `panelTitle`, `release`, `releaseConfirm`,
 `releasing`, `released`, `releaseHelp`, `close`; for trials and the popup:
 `trialEndedEyebrow`, `trialEndedTitle`, `trialEndedBody`, `activatedEyebrow`,
 `activatedTitle`, `activatedBody`, `trialStartedEyebrow`, `trialStartedTitle`,

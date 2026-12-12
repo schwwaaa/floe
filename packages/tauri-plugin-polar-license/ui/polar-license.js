@@ -124,6 +124,12 @@
     var activateBtn = el('button', 'pl-button pl-primary', t('activate', 'Activate'));
     activateBtn.type = 'submit';
     row.appendChild(activateBtn);
+    if (opts.onBuy) {
+      var buy = el('button', 'pl-button', t('buy', 'Get a key'));
+      buy.type = 'button';
+      buy.addEventListener('click', function () { opts.onBuy(); });
+      row.appendChild(buy);
+    }
     if (opts.onQuit) {
       var quit = el('button', 'pl-button', t('quit', 'Quit'));
       quit.type = 'button';

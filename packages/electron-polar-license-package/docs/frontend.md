@@ -20,6 +20,7 @@ scripts):
 PolarLicenseUI.mount({
   appName: "Voxel Feedback Volume",
   onLicensed: (status) => {},            // optional, page side (the engine starts in the main process)
+  onBuy: () => openStore(),              // optional: shows a "Get a key" button on the gate (e.g. open your checkout page)
   onQuit: () => polarLicense.quit(),     // shows a Quit button on the gate
   onReleased: () => polarLicense.quit(), // after "Release this machine"
   appVersion: "1.2.0",                   // optional: a Version row in the panel
@@ -67,7 +68,7 @@ PolarLicenseUI.mount({ text: { gateTitle: "Unlock Voxel", activate: "Unlock" } }
 ```
 
 Keys: `gateEyebrow`, `gateTitle`, `gateBody`, `activate`, `activating`,
-`contacting`, `quit`, `panelTitle`, `release`, `releaseConfirm`,
+`contacting`, `buy`, `quit`, `panelTitle`, `release`, `releaseConfirm`,
 `releasing`, `released`, `releaseHelp`, `close`; for trials and the popup:
 `trialEndedEyebrow`, `trialEndedTitle`, `trialEndedBody`, `activatedEyebrow`,
 `activatedTitle`, `activatedBody`, `trialStartedEyebrow`, `trialStartedTitle`,

@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Drop-in UI: optional `onBuy` shows a "Get a key" button on the gate (wording key `buy`). Contributed from FRED.
 - **Paid and trial keys.** Optional trial benefit: `production(org, benefit, { trialBenefitId })` / `sandbox(…)`. Keys are classified by the benefit Polar reports (`kind: "paid"` / `"trial"`), never by their text. `trialBenefitOf()` export.
 - `LicenseStatus` fields `kind`, `expiresAt`, `trialDaysLeft`, `trialEnded`. An ended trial sets `trialEnded` (not `deactivated`); `previousKey` shows its key.
 - A trial ends at the first launch on or after Polar's `expires_at` (saved in `license.json`), even offline; never mid-session.
