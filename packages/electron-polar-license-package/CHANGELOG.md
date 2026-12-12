@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `examples/minimal`: the Quick start as a runnable app (one window, the drop-in UI), with a README for running it against `tools/mock-polar.py`. It is the app formerly at `test/electron-app` (code unchanged); `npm run test:electron` now drives it from there. Not part of the npm package.
 - Drop-in UI: optional `onBuy` shows a "Get a key" button on the gate (wording key `buy`). Contributed from FRED.
 - **Paid and trial keys.** Optional trial benefit: `production(org, benefit, { trialBenefitId })` / `sandbox(…)`. Keys are classified by the benefit Polar reports (`kind: "paid"` / `"trial"`), never by their text. `trialBenefitOf()` export.
 - `LicenseStatus` fields `kind`, `expiresAt`, `trialDaysLeft`, `trialEnded`. An ended trial sets `trialEnded` (not `deactivated`); `previousKey` shows its key.

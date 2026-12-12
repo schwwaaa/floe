@@ -55,6 +55,9 @@ It also implements the reclaim Worker's logic, so reclaim is tested end to end.
 
 ## Testing your app against a local fake Polar
 
+To see it first on a ready-made app, run [`examples/minimal`](../examples/minimal)
+(`cargo run --features polar-mock`, with `tools/mock-polar.py` running).
+
 Debug builds honor `POLAR_LICENSE_API_BASE_OVERRIDE`:
 
 ```bash

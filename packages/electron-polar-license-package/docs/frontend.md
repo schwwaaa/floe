@@ -12,6 +12,8 @@ Server, Last check).
 
 ## Use
 
+Working example: [`examples/minimal`](../examples/minimal) (`index.html`, `page.js`).
+
 Copy both files next to your HTML (or point at them from wherever you
 serve files), then in a script **file** (a strict CSP blocks inline
 scripts):

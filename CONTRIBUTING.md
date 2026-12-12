@@ -8,6 +8,8 @@ Thanks for helping. Bug reports, docs fixes and PRs are all welcome.
 |---|---|---|
 | `packages/tauri-plugin-polar-license` | Tauri plugin (Rust + TypeScript) | `cargo fmt --all`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
 | `packages/electron-polar-license-package` | Electron npm package | `npm test`, `npm run test:electron` (opens real windows) |
+| `packages/tauri-plugin-polar-license/examples/minimal` | Smallest Tauri app using the plugin | `cargo check --features polar-mock` in `src-tauri` (part of `npm run test:tauri-plugin`) |
+| `packages/electron-polar-license-package/examples/minimal` | Smallest Electron app using the package | `npm run test:electron` in the package (drives it in real windows) |
 | `examples/tauri` | Tauri example | `cargo check` in `src-tauri`, with and without `--features polar-mock`; the licensing tests are the plugin's |
 | `examples/electron` | Electron example | `npm test` |
 | `workers/reclaim`, `workers/key-delivery` | Cloudflare Workers | `node test/run.mjs` |
