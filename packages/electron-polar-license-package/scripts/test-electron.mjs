@@ -31,7 +31,9 @@ const check = (ok, what) => { console.log(`${ok ? "✔" : "✖"} ${what}`); if (
 
 async function launch(dir = data) {
   const args = ["test/electron-app", "--remote-debugging-port=9333"];
-  if (process.getuid && process.getuid() === 0) args.push("--no-sandbox"); // CI containers run as root
+  // Chromium's sandbox can't start as root (containers) or on CI runners that
+  // restrict user namespaces (GitHub's Ubuntu images). Test harness only.
+  if ((process.getuid && process.getuid() === 0) || process.env.CI) args.push("--no-sandbox");
   const child = spawn(electron, args, { env: { ...process.env, PL_TEST_DATA: dir, POLAR_API_BASE_OVERRIDE: "http://127.0.0.1:8787" } });
   let log = "";
   child.stderr.on("data", (d) => { log += d; });
@@ -39,6 +41,12 @@ async function launch(dir = data) {
   for (let i = 0; i < 80 && !page; i++) {
     try { page = (await (await fetch("http://127.0.0.1:9333/json")).json()).find((t) => t.type === "page"); } catch {}
     if (!page) await sleep(250);
+  }
+  if (!page) {
+    child.kill();
+    mock.kill();
+    console.error("✖ The Electron window didn't open within 20 s. Electron's output:\n" + log.slice(-3000));
+    process.exit(1);
   }
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r));

@@ -32,7 +32,9 @@ jobs:
       - name: Plugin, Electron package, examples and Workers (npm test)
         run: npm test
       - name: Electron package in a real window
-        run: xvfb-run -a npm run test:electron-package:window
+        run: |
+          node packages/electron-polar-license-package/node_modules/electron/install.js
+          xvfb-run -a npm run test:electron-package:window
 
       - name: crates.io dry run (builds the crate from the published file list)
         working-directory: packages/tauri-plugin-polar-license
