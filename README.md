@@ -81,14 +81,13 @@ floe/
 │   ├── tauri-plugin-polar-license/      Tauri v2 plugin: Rust crate, TypeScript API, drop-in UI, docs
 │   └── electron-polar-license-package/  Electron npm package: core, preload, drop-in UI, docs
 ├── examples/
-│   ├── tauri/                           Tauri + wgpu voxel app (own license.rs), licensing walkthrough
+│   ├── tauri/                           Tauri + wgpu voxel app using the Tauri plugin, licensing walkthrough
 │   └── electron/                        Electron + WebGPU port, uses packages/electron-polar-license-package
 ├── workers/
 │   ├── reclaim/                         Cloudflare Worker: lets a computer recover its own activation
 │   └── key-delivery/                    Cloudflare Worker: key page after checkout, key emails, + reclaim
 ├── tools/
 │   ├── mock-polar.py                    Local stand-in for Polar's license endpoints (all test suites use it)
-│   └── with-mock.mjs                    Runs a command with the mock started (used by npm scripts)
 ├── public_website/                      Project website (Cloudflare, via wrangler.jsonc): index.html, example.html, fonts
 ├── assets/                              Logo (SVG, PNG)
 ├── package.json                         Repo-wide test scripts (no npm workspaces; see below)
@@ -158,7 +157,8 @@ there:
 1. **Tauri plugin.** The licensing in `license.rs` was generalized into
    `tauri-plugin-polar-license`: a `Licensing` core with no Tauri
    dependency, a `Builder` with `on_licensed` startup gating, permissions,
-   TypeScript bindings and a drop-in UI.
+   TypeScript bindings and a drop-in UI. The Tauri example itself now uses
+   the plugin (its own `license.rs` was removed on 2026-12-12).
 2. **Electron package.** The same logic was ported line for line to
    JavaScript (`lib/core.js`), with no Electron in it so it can be tested in
    plain Node. Two things were kept identical on purpose, so the two

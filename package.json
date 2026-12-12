@@ -9,7 +9,7 @@
     "test:electron-package": "cd packages/electron-polar-license-package && npm install && npm test",
     "test:electron-package:window": "cd packages/electron-polar-license-package && npm run test:electron",
     "test:examples:electron": "cd examples/electron && npm install && npm test",
-    "test:examples:tauri": "node tools/with-mock.mjs \"cd examples/tauri/src-tauri && cargo test\"",
+    "test:examples:tauri": "cd examples/tauri/src-tauri && cargo check --locked && cargo check --locked --features polar-mock",
     "test:workers": "cd workers/reclaim && node test/run.mjs && cd ../key-delivery && node test/run.mjs",
     "test": "npm run test:tauri-plugin && npm run test:electron-package && npm run test:examples:electron && npm run test:examples:tauri && npm run test:workers"
   }

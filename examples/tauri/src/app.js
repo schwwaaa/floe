@@ -25,15 +25,25 @@ byId('resetParams').addEventListener('click',async()=>{await call('reset_params'
 let polling = null;
 function startPolling() { if (polling) return; poll(); polling = setInterval(poll, 750); }
 
-// The license calls (src-tauri/src/license.rs via main.rs commands). They
-// reject with a plain string (Tauri's Err(String)).
+// The license calls go to floe's licensing plugin (tauri-plugin-polar-license,
+// set up in src-tauri/src/license_config.rs). Plugin commands are named
+// "plugin:<plugin>|<command>". Errors arrive as { kind, message }.
 const errText = (e) => (e && e.message) || String(e);
+const P = (command, args) => invoke(`plugin:polar-license|${command}`, args);
 const L = {
-  status: () => invoke('license_status'),
-  activate: (key) => invoke('activate_license', { key }),
-  release: () => invoke('release_license'),
-  /** The launch re-check's sentence, or null while it's still running. */
-  checkResult: () => invoke('license_recheck_result'),
+  /** The license file's status, plus `deactivated` when this launch's check
+   *  with Polar found the key revoked (the plugin reports that separately). */
+  status: async () => {
+    const [s, check] = await Promise.all([P('status'), P('launch_check')]);
+    return { ...s, deactivated: !s.licensed && check.state === 'deactivated' };
+  },
+  activate: (key) => P('activate', { key }),
+  release: () => P('release'),
+  /** The launch check's sentence, or null while it's still running. */
+  checkResult: async () => {
+    const check = await P('launch_check');
+    return check.state === 'pending' ? null : check.message;
+  },
   info: () => invoke('app_info'),
 };
 const CONFIG_MESSAGE = () => 'This build has no Polar IDs yet. Fill in src-tauri/src/license_config.rs and rebuild.';

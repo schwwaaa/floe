@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The controls window: core APIs and the licensing plugin's commands.",
+  "windows": ["controls"],
+  "permissions": ["core:default", "polar-license:default"]
+}

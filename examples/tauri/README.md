@@ -135,7 +135,7 @@ npm run dev:metal:production    # Polar production
 | `npm run tauri build -- --features polar-sandbox` | Polar **sandbox** | release |
 
 Sandbox builds say *"Test build — talking to the Polar sandbox."* in the
-License required window. Every licensing event prints a `[license] …` line in
+License required window. Every licensing event prints a `[polar-license] …` line in
 the terminal.
 
 ### 4. Key delivery and recovery (optional)
@@ -164,14 +164,15 @@ Give it a Polar access token with `checkouts:read`, `customers:read`,
 | No internet at activation | Couldn't connect to the license server. Check your internet connection and try again. |
 
 Each message ends with *"Need help? Contact &lt;SUPPORT_CONTACT&gt;."* Polar's
-raw replies never reach customers; they go to the terminal as `[license] …`
+raw replies never reach customers; they go to the terminal as `[polar-license] …`
 lines.
 
 ## Testing
 
 ```bash
-python3 ../../tools/mock-polar.py &  # local stand-in for Polar (run from examples/tauri)
-cd src-tauri && cargo test           # licensing scenarios
+python3 ../../tools/mock-polar.py &                 # local stand-in for Polar (run from examples/tauri)
+npm run tauri dev -- --features polar-mock          # the app against it (GOOD-KEY, TRIAL-KEY)
+(cd ../../packages/tauri-plugin-polar-license && cargo test)   # licensing scenarios
 cd ../../workers/key-delivery && node test/run.mjs   # Worker
 ```
 

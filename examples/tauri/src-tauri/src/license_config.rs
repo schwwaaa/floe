@@ -1,5 +1,6 @@
 //! ─────────────────────────────────────────────────────────────────────────
 //!  POLAR SETTINGS — the only file you edit per app.
+//!  (The licensing itself is floe's Tauri plugin, tauri-plugin-polar-license.)
 //! ─────────────────────────────────────────────────────────────────────────
 //!
 //! Polar runs two completely separate worlds:
@@ -56,6 +57,7 @@ pub struct PolarEnvironment {
     pub reclaim_url: &'static str,
 }
 
+#[cfg_attr(feature = "polar-mock", allow(dead_code))]
 pub const SANDBOX: PolarEnvironment = PolarEnvironment {
     name: "sandbox",
     api_base: "https://sandbox-api.polar.sh",
@@ -65,6 +67,7 @@ pub const SANDBOX: PolarEnvironment = PolarEnvironment {
     reclaim_url: "",
 };
 
+#[cfg_attr(feature = "polar-mock", allow(dead_code))]
 pub const PRODUCTION: PolarEnvironment = PolarEnvironment {
     name: "production",
     api_base: "https://api.polar.sh",
@@ -74,9 +77,12 @@ pub const PRODUCTION: PolarEnvironment = PolarEnvironment {
     reclaim_url: "https://polar-key-delivery.schwwaaa.workers.dev",
 };
 
-/// Used only by `cargo test`, together with tools/mock-polar.py (repo root).
-#[cfg(test)]
-pub const TEST: PolarEnvironment = PolarEnvironment {
+/// Used only with `--features polar-mock`, together with
+/// tools/mock-polar.py (repo root): a fake Polar on this computer, for
+/// trying every license screen without a Polar account.
+/// Test keys: GOOD-KEY, TRIAL-KEY, OTHER-PRODUCT-KEY (see mock-polar.py).
+#[cfg(feature = "polar-mock")]
+pub const MOCK: PolarEnvironment = PolarEnvironment {
     name: "sandbox",
     api_base: "http://127.0.0.1:8787",
     organization_id: "00000000-0000-4000-8000-000000000000",
@@ -85,10 +91,11 @@ pub const TEST: PolarEnvironment = PolarEnvironment {
     reclaim_url: "http://127.0.0.1:8787",
 };
 
+/// The world this build talks to (see the table at the top of this file).
 pub fn active() -> &'static PolarEnvironment {
-    #[cfg(test)]
-    return &TEST;
-    #[cfg(not(test))]
+    #[cfg(feature = "polar-mock")]
+    return &MOCK;
+    #[cfg(not(feature = "polar-mock"))]
     if cfg!(feature = "polar-production") {
         &PRODUCTION
     } else if cfg!(debug_assertions) || cfg!(feature = "polar-sandbox") {
@@ -96,4 +103,27 @@ pub fn active() -> &'static PolarEnvironment {
     } else {
         &PRODUCTION
     }
+}
+
+/// Hands the settings above to floe's licensing plugin
+/// (packages/tauri-plugin-polar-license). `on_licensed` runs once the
+/// license is good: at startup if this computer is already activated, or
+/// right after a successful activation. You don't need to change this.
+pub fn plugin<R, F>(on_licensed: F) -> tauri::plugin::TauriPlugin<R>
+where
+    R: tauri::Runtime,
+    F: Fn(&tauri::AppHandle<R>) -> Result<(), String> + Send + Sync + 'static,
+{
+    use tauri_plugin_polar_license::{Builder, Environment};
+    let env = active();
+    let environment = Environment::custom(env.name, env.api_base, env.organization_id, env.benefit_id)
+        .with_trial(env.trial_benefit_id);
+    let mut builder = Builder::new()
+        .environment(environment)
+        .support_contact(SUPPORT_CONTACT)
+        .on_licensed(on_licensed);
+    if !env.reclaim_url.is_empty() {
+        builder = builder.reclaim_url(env.reclaim_url);
+    }
+    builder.build()
 }

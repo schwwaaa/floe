@@ -1,6 +1,9 @@
 # Polar licensing — how it works and how to test it
 
-This app now asks for a Polar license key **once per computer**. It never
+This app now asks for a Polar license key **once per computer**. The
+licensing is floe's Tauri plugin, `tauri-plugin-polar-license` (in
+`../../packages/`), the same one FRED uses; this app only supplies its IDs
+(`license_config.rs`) and its own windows. It never
 asks again, never waits on the internet to start, and never interrupts a
 running session. At each launch it quietly re-checks with Polar in the
 background. Only a clear "this key was revoked" answer from Polar does
@@ -30,10 +33,10 @@ user pastes key                           ├─ made by this build's Polar worl
 
 ```
 renderer is ALREADY running ──► Rust → Polar /validate (key + activation ID)
-                                  ├─ 200 → "Confirmed with Polar at launch."
+                                  ├─ 200 → "License confirmed."
                                   ├─ 404 ResourceNotFound
                                   │    (revoked, disabled, expired, released)
-                                  │    → delete license.json
+                                  │    → mark license.json revoked
                                   │    → this session keeps running
                                   │    → popup appears at the NEXT launch
                                   └─ anything else: offline, timeout, Polar
@@ -51,10 +54,10 @@ Wi-Fi login page or a proxy can never remove someone's license.
 
 The app has **two windows**. `controls` is the HTML page.
 `renderer` is a native wgpu window that `main.rs` creates. A popup in HTML
-alone would cover the controls, but the renderer would still run. So now
-`setup()` in `main.rs` only creates the renderer window when
-`license::status()` says the license is good. Otherwise the renderer waits
-until `activate_license` succeeds.
+alone would cover the controls, but the renderer would still run. So the renderer
+window is created by `start_renderer()` in `main.rs`, which the plugin calls
+(its `on_licensed` hook) only when the license is good: at startup if this
+computer is already activated, or right after a successful activation.
 
 The network call also happens in Rust because the page's security policy
 (`default-src 'self'` in `tauri.conf.json`) stops the HTML from talking to
@@ -64,11 +67,12 @@ any outside site. That restriction stays in place.
 
 | File | Role |
 |---|---|
-| `src-tauri/src/license_config.rs` | **The only file you edit per app.** Sandbox + production organization and benefit IDs (paid, and optionally trial). |
-| `src-tauri/src/license.rs` | Activate, launch re-check, release, save/load `license.json`. Reusable unchanged in your other Tauri apps. |
-| `src-tauri/src/main.rs` | Starts the renderer only when licensed; 6 commands (`license_status`, `license_recheck_result`, `activate_license`, `release_license`, `quit_app`, `app_info`); spawns the background re-check; builds the menu with **About…** (`build_menu`). |
+| `src-tauri/src/license_config.rs` | **The only file you edit per app.** Sandbox + production organization and benefit IDs (paid, and optionally trial). Its `plugin()` function hands them to the plugin. |
+| `../../packages/tauri-plugin-polar-license` | The plugin: activate, launch re-check, release, save/load `license.json`. In your own apps, add it with `cargo add tauri-plugin-polar-license`. |
+| `src-tauri/capabilities/default.json` | Lets the controls window call the plugin's commands (`polar-license:default`). |
+| `src-tauri/src/main.rs` | Registers the plugin with `start_renderer` as its `on_licensed` hook; commands `quit_app` and `app_info`; builds the menu with **About…** (`build_menu`). |
 | `src/index.html`, `app.js`, `style.css` | The License required window, the "Activated" popup, the About window and the License card. `poll()` only starts after the license is good. |
-| `../../tools/mock-polar.py` | A local stand-in for Polar (shared by the whole repo), used by `cargo test`. |
+| `../../tools/mock-polar.py` | A local stand-in for Polar (shared by the whole repo). Build with `--features polar-mock` to use it. |
 
 ### Details worth understanding
 
@@ -86,17 +90,17 @@ any outside site. That restriction stays in place.
   machine ID. A copied file on another computer doesn't match, so that
   computer shows the popup. The raw machine ID is never sent to Polar.
 - **Main thread.** macOS only lets windows and Metal surfaces be created
-  on the main thread. `activate_license` is async and runs in the
-  background, so it hands window creation to the main thread with
-  `run_on_main_thread`.
+  on the main thread. The plugin's `activate` command runs in the
+  background, so it calls `on_licensed` (and so `start_renderer`) on the
+  main thread with `run_on_main_thread`.
 - **Safe saving.** The file is written to `license.json.tmp` and then
   renamed, so a crash can't leave a half-written file. When releasing,
   the local file is deleted only after Polar confirms. A failed release
   never leaves the activation slot used up on Polar with no file on the
   machine to release it.
-- **The test-server override only works in debug builds.**
-  `POLAR_API_BASE_OVERRIDE` is ignored in release builds, so nobody can
-  point a shipped app at a fake "always yes" server.
+- **The local test server is a build feature, not a setting.** Only a
+  build made with `--features polar-mock` talks to `127.0.0.1:8787`, so
+  nobody can point a shipped app at a fake "always yes" server.
 
 ### Messages customers see
 
@@ -104,13 +108,13 @@ Every message is plain and only mentions things that exist in the app. Each
 ends with *"Need help? Contact <SUPPORT_CONTACT>."* Set that address in
 `license_config.rs`; it's currently `schwwaaa@gmail.com`. Polar's raw
 replies never reach the customer. They're printed in the Terminal as
-`[license] …` lines, for you.
+`[polar-license] …` lines, for you.
 
 | Situation | Message |
 |---|---|
 | Typo / unknown key | That license key wasn't recognized. Check that you pasted the whole key. |
 | Key for another of your products | This license key is for a different product… |
-| Key active on another computer | This license key is already activated on another computer. Each key works on one computer at a time. To move it here, open the app on the other computer and click "Release this machine" in the License section, then try again. |
+| Key active on another computer | This license key is already activated on another computer. Each key works on a limited number of computers at a time. To move it here, open the app on the other computer and click "Release this machine" in the License section, then try again. |
 | Key revoked by you | This license key has been deactivated. |
 | No internet at activation | Couldn't connect to the license server. Check your internet connection and try again. |
 
@@ -187,7 +191,7 @@ rm ~/Library/Application\ Support/com.schwwaaa.junkpile.wgpu.voxel.feedback.volu
 Launch, paste the same key, and click Activate. Expected: it activates, with
 no limit error. Polar still shows **1** activation on the key: the old one
 was released and a new one made. The Terminal shows
-`[license] reclaim: {"released":1,"state":"reclaimed"}`.
+`[polar-license] reclaim: {"released":1,"state":"reclaimed"}`.
 
 ### What this does NOT do (by your choice)
 
@@ -330,7 +334,7 @@ npm run dev:metal
 Expected: the renderer opens normally with **no popup**. A few seconds
 later the License card says *"This license has been deactivated. The app
 keeps working until you close it; next time it opens, it will ask for a
-license key."* The Terminal also prints `[license] launch re-check: Revoked`.
+license key."* The Terminal also prints `[polar-license] launch check: activation no longer valid; gate appears next launch`.
 Quit and relaunch once more: now the popup appears. Entering the same key
 says *"This license key has been deactivated."* **A revoke is permanent:**
 setting the key back to active, or rotating it, doesn't revive it (tested in
@@ -346,7 +350,8 @@ machine** and then click again to confirm. Expected: "Released. Quitting…",
 then the app closes. In Polar, the activation count drops to 0. Relaunching
 shows the popup again.
 
-**Optional — the automated tests.** These need two Terminal windows.
+**Optional — try every screen without Polar.** Build against the local
+stand-in for Polar. Two Terminal windows.
 
 Terminal window 1 (starts the stand-in Polar; leave it running):
 
@@ -361,17 +366,19 @@ python3 tools/mock-polar.py
 Terminal window 2:
 
 ```
-cd ~/Projects/floe/examples/tauri/src-tauri
+cd ~/Projects/floe/examples/tauri
 ```
 
 ```
-cargo test
+npm run tauri dev -- --features polar-mock
 ```
 
-Expected: `test result: ok. 5 passed`. (The round-trip test covers
-activate, wrong key, used key, wrong product, the launch re-check when
-valid, offline, and revoked, plus release.) Press Ctrl-C in window 1 when
-you're done.
+Expected: the app opens with the License required window. Keys that work
+with the stand-in: `GOOD-KEY` (full license), `TRIAL-KEY` (14-day trial);
+`OTHER-PRODUCT-KEY` is refused as a different product, anything else as not
+recognized. Press Ctrl-C in both windows when you're done. The licensing
+logic itself is tested in the plugin
+(`cd ../../packages/tauri-plugin-polar-license` then `cargo test`).
 
 ---
 
@@ -523,7 +530,7 @@ next day.
 Expected: the License required window says **"Your trial has ended"**, with
 *Status: Trial ended*. Paste a paid key to continue.
 
-The automated tests cover all of this against the local mock: `python3 ../../tools/mock-polar.py &` then `cd src-tauri && cargo test` (the "PAID vs TRIAL" steps at the end of `customer_scenarios_against_mock_polar`).
+The plugin's automated tests cover all of this against the local mock: `cd ../../packages/tauri-plugin-polar-license` then `cargo test`.
 
 ## Part 4 — Going live
 
@@ -536,13 +543,16 @@ The automated tests cover all of this against the local mock: `python3 ../../too
 
 ## Part 5 — Reusing it in another Tauri app
 
-1. Copy `license.rs` and `license_config.rs` into the new app's
-   `src-tauri/src/`.
-2. Add the 5 dependencies under `# ── Polar licensing ──` and the
-   `[features]` block from this app's `Cargo.toml`.
+1. In the new app's `src-tauri` folder: `cargo add tauri-plugin-polar-license`.
+2. Copy `license_config.rs` into its `src-tauri/src/`, and the `[features]`
+   block from this app's `Cargo.toml`.
 3. In `main.rs`, move whatever `setup()` starts at launch into a
-   `start_…()` function, and copy the 5 commands, the `LastRecheck` state, the re-check spawn in `setup()`, and
-   `start_renderer_on_main_thread`.
-4. Copy the gate markup, CSS, and the "License gate" section of `app.js`.
-5. Create a **new License Keys benefit** for that app in Polar and put its
+   `start_…()` function and register the plugin with it:
+   `.plugin(license_config::plugin(start_…))`.
+4. Add `"polar-license:default"` to the window's capability (see
+   `src-tauri/capabilities/default.json`).
+5. Copy the gate markup, CSS, and the "License gate" section of `app.js`, or
+   use the plugin's ready-made window instead (see the plugin's README).
+6. Create a **new License Keys benefit** for that app in Polar and put its
    benefit ID in that app's `license_config.rs`.
+

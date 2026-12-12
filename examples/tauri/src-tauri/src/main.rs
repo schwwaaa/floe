@@ -1,20 +1,16 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod license;
 mod license_config;
 mod renderer;
 
 use renderer::{RenderCommand, RendererHandle, RendererInfo};
-use std::{path::PathBuf, sync::atomic::{AtomicBool, Ordering}};
+use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::menu::{Menu, MenuBuilder, MenuItem, SubmenuBuilder};
 use tauri::Manager;
 
 /// Guards against starting the renderer twice (e.g. a double-clicked
 /// Activate button).
 struct RendererStarted(AtomicBool);
-
-/// Result of this launch's background check with Polar, for the License card.
-struct LastRecheck(std::sync::Mutex<Option<String>>);
 
 #[tauri::command]
 fn get_renderer_info(state: tauri::State<'_, RendererHandle>) -> RendererInfo { state.info() }
@@ -76,15 +72,16 @@ fn toggle_renderer_fullscreen(app: tauri::AppHandle) -> Result<bool, String> {
 }
 
 // ── License gate ────────────────────────────────────────────────────────
-
-fn license_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    app.path().app_data_dir().map_err(|e| format!("Couldn't find the app data folder: {e}"))
-}
+//
+// The licensing is floe's plugin (tauri-plugin-polar-license), set up in
+// license_config.rs. Its commands are called from src/app.js as
+// `plugin:polar-license|status`, `|activate`, `|release`, `|launch_check`.
+// The plugin calls start_renderer() once the license is good.
 
 /// Creates the native renderer window and starts wgpu. This used to run
-/// unconditionally inside setup(); now it only runs once a license is good.
-/// MUST run on the main thread: macOS only allows windows and Metal
-/// surfaces to be created there.
+/// unconditionally inside setup(); now the licensing plugin runs it once a
+/// license is good, on the main thread (macOS only allows windows and Metal
+/// surfaces to be created there).
 fn start_renderer(app: &tauri::AppHandle) -> Result<(), String> {
     if app.state::<RendererStarted>().0.swap(true, Ordering::SeqCst) { return Ok(()); }
     let renderer_window = tauri::window::WindowBuilder::new(app, "renderer")
@@ -101,42 +98,6 @@ fn start_renderer(app: &tauri::AppHandle) -> Result<(), String> {
     });
     app.manage(handle);
     Ok(())
-}
-
-/// Async commands run on a background thread, so hop to the main thread to
-/// build the window, and wait for the result.
-async fn start_renderer_on_main_thread(app: &tauri::AppHandle) -> Result<(), String> {
-    let (tx, rx) = std::sync::mpsc::channel();
-    let main_app = app.clone();
-    app.run_on_main_thread(move || { let _ = tx.send(start_renderer(&main_app)); })
-        .map_err(|e| e.to_string())?;
-    tauri::async_runtime::spawn_blocking(move || rx.recv())
-        .await
-        .map_err(|e| e.to_string())?
-        .map_err(|_| "renderer start was interrupted".to_string())?
-}
-
-#[tauri::command]
-fn license_status(app: tauri::AppHandle) -> Result<license::LicenseStatus, String> {
-    Ok(license::status(&license_dir(&app)?))
-}
-
-/// None while the background check is still running.
-#[tauri::command]
-fn license_recheck_result(state: tauri::State<'_, LastRecheck>) -> Option<String> {
-    state.0.lock().ok().and_then(|g| g.clone())
-}
-
-#[tauri::command]
-async fn activate_license(app: tauri::AppHandle, key: String) -> Result<license::LicenseStatus, String> {
-    let status = license::activate(&license_dir(&app)?, &key).await?;
-    start_renderer_on_main_thread(&app).await?;
-    Ok(status)
-}
-
-#[tauri::command]
-async fn release_license(app: tauri::AppHandle) -> Result<(), String> {
-    license::deactivate(&license_dir(&app)?).await
 }
 
 #[tauri::command]
@@ -206,23 +167,8 @@ fn main() {
     builder
         .on_menu_event(on_menu_event)
         .manage(RendererStarted(AtomicBool::new(false)))
-        .manage(LastRecheck(std::sync::Mutex::new(None)))
+        .plugin(license_config::plugin(start_renderer))
         .setup(|app| {
-            // Licensed on a previous launch? Start immediately — no network call.
-            let dir = license_dir(app.handle()).map_err(std::io::Error::other)?;
-            if license::status(&dir).licensed {
-                start_renderer(app.handle()).map_err(std::io::Error::other)?;
-                // Re-check with Polar in the background. The renderer is
-                // already running and nothing here waits on the result.
-                let app_handle = app.handle().clone();
-                tauri::async_runtime::spawn(async move {
-                    let outcome = license::recheck(&dir).await;
-                    eprintln!("[license] launch re-check: {outcome:?}");
-                    if let Ok(mut slot) = app_handle.state::<LastRecheck>().0.lock() {
-                        *slot = Some(outcome.describe());
-                    }
-                });
-            }
             if let Some(controls) = app.get_webview_window("controls") {
                 #[cfg(not(target_os = "macos"))]
                 controls.set_menu(build_menu(app.handle())?)?;
@@ -231,7 +177,7 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_renderer_info, set_param, set_volume_size, set_resolution_preset, set_scene, set_view_mode, set_paused, clear_volume, reset_params, trigger_burst, toggle_renderer_fullscreen, license_status, license_recheck_result, activate_license, release_license, quit_app, app_info])
+        .invoke_handler(tauri::generate_handler![get_renderer_info, set_param, set_volume_size, set_resolution_preset, set_scene, set_view_mode, set_paused, clear_volume, reset_params, trigger_burst, toggle_renderer_fullscreen, quit_app, app_info])
         .run(tauri::generate_context!())
         .expect("error running wgpu voxel feedback volume");
 }

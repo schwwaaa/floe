@@ -10,12 +10,9 @@ tauri-build = { version = "=2.6.3", features = [] }
 bytemuck = { version = "1.24", features = ["derive"] }
 pollster = "0.4"
 serde = { version = "1", features = ["derive"] }
-# ── Polar licensing ──
-gethostname = "1"
-machine-uid = "0.5"
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-serde_json = "1"
-sha2 = "0.10"
+# ── Polar licensing: floe's plugin, from this repo ──
+# In your own app use the published crate instead:  cargo add tauri-plugin-polar-license
+tauri-plugin-polar-license = { path = "../../../packages/tauri-plugin-polar-license" }
 tauri = { version = "=2.11.5", features = ["unstable"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -29,5 +26,7 @@ wgpu = "=29.0.4"
 polar-sandbox = []
 # Point a debug build at production Polar (npm run dev:metal:production).
 polar-production = []
+# Talk to tools/mock-polar.py on this computer (try it without Polar).
+polar-mock = []
 
 [workspace]
