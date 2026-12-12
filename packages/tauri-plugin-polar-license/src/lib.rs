@@ -136,6 +136,7 @@ pub struct Builder<R: Runtime> {
     log_to_stderr: bool,
     file_name: String,
     on_licensed: Option<Hook<R>>,
+    check_every_days: u32,
 }
 
 impl<R: Runtime> Default for Builder<R> {
@@ -157,7 +158,15 @@ impl<R: Runtime> Builder<R> {
             log_to_stderr: cfg!(debug_assertions),
             file_name: "license.json".into(),
             on_licensed: None,
+            check_every_days: 0,
         }
+    }
+
+    /// Run the background check only when Polar hasn't
+    /// confirmed the license for this many days. Default 0: every launch.
+    pub fn check_every_days(mut self, days: u32) -> Self {
+        self.check_every_days = days;
+        self
     }
 
     /// Your **production** Polar organization ID and License Keys benefit ID.
@@ -264,6 +273,8 @@ impl<R: Runtime> Builder<R> {
         config.support_contact = self.support_contact.clone();
         config.log_to_stderr = self.log_to_stderr;
         config.file_name = self.file_name.clone();
+        config.check_interval =
+            std::time::Duration::from_secs(u64::from(self.check_every_days) * 86_400);
         config
     }
 
@@ -281,7 +292,13 @@ impl<R: Runtime> Builder<R> {
                 let dir = app.path().app_data_dir()?;
                 let licensing = Licensing::new(config, dir);
                 let licensed = licensing.status().licensed;
-                let initial = if licensed {
+                let due = licensing.check_due();
+                let initial = if licensed && !due {
+                    LaunchCheck {
+                        state: LaunchState::Confirmed,
+                        message: messages::CHECK_RECENT.into(),
+                    }
+                } else if licensed {
                     LaunchCheck {
                         state: LaunchState::Pending,
                         message: messages::CHECK_PENDING.into(),
@@ -298,7 +315,7 @@ impl<R: Runtime> Builder<R> {
                     started: AtomicBool::new(false),
                     launch_check: Mutex::new(initial),
                 });
-                if licensed {
+                if due {
                     let handle = app.clone();
                     tauri::async_runtime::spawn(async move {
                         let result = handle.polar_license().licensing().launch_check().await;

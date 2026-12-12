@@ -29,6 +29,7 @@ tauri::Builder::default()
 | `.log_to_stderr(bool)` | debug builds | Print `[polar-license] …` lines (everything also goes to the `log` crate) |
 | `.file_name(name)` | `license.json` | License file name in the app-data folder. **Never change after shipping.** |
 | `.on_licensed(Fn(&AppHandle) -> Result<(), String>)` | none | Start your app (see below) |
+| `.check_every_days(n)` | `0` (every launch) | Run the background launch check only when Polar hasn't confirmed this license for `n` days. Saves a network call at most launches; a revoked key is then noticed up to `n` days later. A check with no clear answer (offline) doesn't count, so it's tried again next launch. The panel shows "Checked recently. No check needed this time." on skipped launches. |
 
 **Which environment is used:** with `use_sandbox(true)` and sandbox IDs set, the sandbox; otherwise production; if only sandbox IDs are set, the sandbox. With no IDs, `status().configured` is `false` and activation reports `notConfigured`.
 

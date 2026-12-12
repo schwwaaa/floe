@@ -40,6 +40,7 @@ pub(crate) const STORAGE: &str =
 // Launch check (shown on the license panel).
 pub(crate) const CHECK_CONFIRMED: &str = "License confirmed.";
 pub(crate) const CHECK_ACTIVATED: &str = "Activated with Polar.";
+pub(crate) const CHECK_RECENT: &str = "Checked recently. No check needed this time.";
 pub(crate) const CHECK_PENDING: &str = "Checking your license…";
 pub(crate) const CHECK_NOT_LICENSED: &str = "Not activated.";
 pub(crate) const CHECK_OFFLINE: &str =

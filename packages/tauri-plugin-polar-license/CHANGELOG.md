@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `Builder::check_every_days(n)` (`Config::check_interval`) and `Licensing::check_due()`: the background launch check runs only when Polar hasn't confirmed the license for `n` days. Default `0` keeps checking at every launch. The license file gains an optional `checked_at` field; existing files load unchanged. Contributed from FRED's copy of the plugin.
+- `tests/sparing_check.rs`.
+
 ## [0.1.0] - 2026-12-12
 
 First release published on [crates.io](https://crates.io/crates/tauri-plugin-polar-license).

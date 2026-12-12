@@ -100,6 +100,9 @@ pub struct Config {
     pub file_name: String,
     /// Timeout for every network call.
     pub timeout: Duration,
+    /// How long a confirmed license goes before the background
+    /// check asks Polar again. Zero checks at every launch.
+    pub check_interval: Duration,
 }
 
 impl Config {
@@ -113,6 +116,7 @@ impl Config {
             log_to_stderr: cfg!(debug_assertions),
             file_name: "license.json".into(),
             timeout: Duration::from_secs(15),
+            check_interval: Duration::ZERO,
         }
     }
 }

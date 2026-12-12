@@ -82,6 +82,9 @@ struct StoredLicense {
     /// Polar's expiry date for this key (trial keys), if any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     expires_at: Option<String>,
+    /// When Polar last confirmed this activation (Unix seconds).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    checked_at: Option<i64>,
 }
 
 /// Result of asking the reclaim Worker for help.
@@ -331,6 +334,7 @@ impl Licensing {
                     rec.expires_at = date;
                 }
                 rec.revoked = false;
+                rec.checked_at = Some(self.now());
                 if !self.trial_ended(&rec) {
                     self.save(&rec)?;
                     self.log("reused this computer's existing activation");
@@ -400,6 +404,7 @@ impl Licensing {
             activated_at: activation.created_at,
             revoked: false,
             expires_at: activation.license_key.expires_at,
+            checked_at: Some(self.now()),
         })?;
         self.log(match kind {
             LicenseKind::Paid => "activated (paid key)",
@@ -500,6 +505,24 @@ impl Licensing {
         }
     }
 
+    /// Whether this launch should run [`Self::launch_check`]:
+    /// licensed, and Polar hasn't confirmed it within `check_interval`. A clock
+    /// that is now behind the last check also counts as due. A check that gets
+    /// no clear answer doesn't count, so it is tried again next launch.
+    pub fn check_due(&self) -> bool {
+        let Some(saved) = self.load() else {
+            return false;
+        };
+        let interval = self.config.check_interval.as_secs() as i64;
+        match saved.checked_at {
+            Some(at) => {
+                let age = self.now() - at;
+                age < 0 || age >= interval
+            }
+            None => true,
+        }
+    }
+
     /// The background check run at launch. Never blocks the app; only a
     /// genuine Polar "not found" changes anything (and only from the next
     /// launch on). A changed expiry date (e.g. the seller extended a trial)
@@ -515,14 +538,15 @@ impl Licensing {
         let same = |s: &StoredLicense| s.activation_id == saved.activation_id;
         match self.validate(&saved).await {
             Ok(Validity::Valid(expiry)) => {
-                if let ExpiryInReply::Reported(date) = expiry {
-                    if date != saved.expires_at {
-                        if let Some(mut current) = self.load().filter(same) {
+                if let Some(mut current) = self.load().filter(same) {
+                    if let ExpiryInReply::Reported(date) = expiry {
+                        if date != current.expires_at {
                             current.expires_at = date;
-                            let _ = self.save(&current);
                             self.log("launch check: expiry date updated from Polar");
                         }
                     }
+                    current.checked_at = Some(self.now());
+                    let _ = self.save(&current);
                 }
                 let status = self.status();
                 let message = match (status.kind, status.trial_days_left) {
