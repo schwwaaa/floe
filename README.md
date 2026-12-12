@@ -212,11 +212,16 @@ cd floe
 
 ### Use the Tauri plugin in your app
 
-```toml
-# src-tauri/Cargo.toml — Cargo finds the crate inside the repo by name
-[dependencies]
-tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }
+It's on [crates.io](https://crates.io/crates/tauri-plugin-polar-license). In
+your app's `src-tauri` folder:
+
+```bash
+cargo add tauri-plugin-polar-license
 ```
+
+That adds `tauri-plugin-polar-license = "0.1.0"` to `src-tauri/Cargo.toml`.
+To track the newest unreleased code instead, use the repo:
+`tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }`.
 
 Then follow [the plugin's quick start](packages/tauri-plugin-polar-license/README.md#quick-start):
 `Builder` with your Polar IDs, the `polar-license:default` permission, and

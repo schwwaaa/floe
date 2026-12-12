@@ -35,8 +35,8 @@ crates.io trusts the workflow `.github/workflows/release-tauri-plugin.yml` in
    `CHANGELOG.md` under it. Commit and push.
 2. In the regular Mac Terminal, from the repo, tag that commit and push the tag:
    ```
-   git tag tauri-plugin-polar-license-v0.2.1
-   git push origin tauri-plugin-polar-license-v0.2.1
+   git tag tauri-plugin-polar-license-v0.1.1
+   git push origin tauri-plugin-polar-license-v0.1.1
    ```
 3. The workflow checks the tag matches `Cargo.toml`, runs the tests and a dry
    run, then publishes. Watch it under the repo's **Actions** tab.

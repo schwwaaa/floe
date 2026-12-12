@@ -83,11 +83,15 @@ benefit ID too. → [Trials](docs/trials.md)
 
 ### 2. Rust
 
-```toml
-# src-tauri/Cargo.toml
-[dependencies]
-tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }
+```bash
+# in your app's src-tauri folder
+cargo add tauri-plugin-polar-license
 ```
+
+That adds `tauri-plugin-polar-license = "0.1.0"` to `src-tauri/Cargo.toml`
+([crates.io](https://crates.io/crates/tauri-plugin-polar-license)).
+For unreleased changes, depend on the repo instead:
+`tauri-plugin-polar-license = { git = "https://github.com/schwwaaa/floe" }`.
 
 ```rust
 // src-tauri/src/main.rs
@@ -284,7 +288,8 @@ Yes: [`electron-polar-license-package`](../electron-polar-license-package) in th
 
 ## Roadmap
 
-- [ ] Publish to crates.io and npm
+- [x] Publish to crates.io (0.1.0, 2026-12-12; owners: cskonopka and the schwwaaa `maintainers` team)
+- [ ] Publish the TypeScript bindings and the Electron package to npm
 - [ ] Optional signed license file (offline forgery resistance) via the Worker
 - [x] Electron (`packages/electron-polar-license-package`)
 - [ ] Localized customer messages
