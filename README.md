@@ -87,7 +87,7 @@ floe/
 │   ├── reclaim/                         Cloudflare Worker: lets a computer recover its own activation
 │   └── key-delivery/                    Cloudflare Worker: key page after checkout, key emails, + reclaim
 ├── tools/
-│   ├── mock-polar.py                    Local stand-in for Polar's license endpoints (all test suites use it)
+│   └── mock-polar.py                    Local stand-in for Polar's license endpoints (all test suites use it)
 ├── public_website/                      Project website (Cloudflare, via wrangler.jsonc): index.html, example.html, fonts
 ├── assets/                              Logo (SVG, PNG)
 ├── package.json                         Repo-wide test scripts (no npm workspaces; see below)
