@@ -104,7 +104,7 @@ tauri_plugin_polar_license::Builder::new()
     .sandbox("SANDBOX-ORG-ID", "SANDBOX-PAID-BENEFIT-ID")
     .sandbox_trial("SANDBOX-TRIAL-BENEFIT-ID")         // optional
     .use_sandbox(cfg!(debug_assertions))
-    .on_licensed(|app| open_main_window(app))
+    .on_licensed(|app| open_main_window(app)) // returns Result<(), String>
     .build()
 ```
 

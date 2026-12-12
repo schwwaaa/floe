@@ -1,6 +1,5 @@
 /** Which kind of key this computer is activated with. */
 export type LicenseKind = 'paid' | 'trial';
-
 /** This computer's license state. */
 export interface LicenseStatus {
     /** A valid license for this environment, product and computer is saved. */

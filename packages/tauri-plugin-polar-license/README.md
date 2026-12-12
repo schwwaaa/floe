@@ -117,6 +117,24 @@ fn main() {
 is already licensed, or right after a successful activation. Open your main
 window, start your renderer or audio engine there.
 
+Your function must return `Result<(), String>`: `Ok(())` when the app
+started, or `Err(message)` if it couldn't (the customer then sees
+"Activated, but the app couldn't start: …"). For example:
+
+```rust
+fn open_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<(), String> {
+    tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
+        .title("My App")
+        .build()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+```
+
+A closure works too: `.on_licensed(|_app| { start_engine(); Ok(()) })`.
+Leaving out the `Ok(())` is a compile error ("expected `Result<(), String>`,
+found `()`").
+
 ### 3. Permissions
 
 ```jsonc
@@ -151,7 +169,15 @@ window, start your renderer or audio engine there.
 Copy `ui/polar-license.js` and `ui/polar-license.css` into your front end. Set
 `"withGlobalTauri": true`, or pass `{ invoke }`.
 
-**Option B: your own UI** with the typed API:
+**Option B: your own UI** with the typed API. The bindings aren't on npm
+yet; install them from your copy of this repo, in your app's folder:
+
+```bash
+npm install ~/Projects/floe/packages/tauri-plugin-polar-license @tauri-apps/api
+```
+
+The built JavaScript (`dist-js/`) is committed, so no build step is needed.
+Once it's published this becomes `npm install tauri-plugin-polar-license-api`.
 
 ```ts
 import { getStatus, activate, release, getLaunchCheck, type LicenseError } from 'tauri-plugin-polar-license-api';

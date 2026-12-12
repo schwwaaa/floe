@@ -1,0 +1,52 @@
+# Runs every test in the repo on each push and pull request, and checks that
+# the packages would publish cleanly (crates.io and npm dry runs).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  everything:
+    name: All tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: System packages (Tauri, virtual display)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev xvfb
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/tauri-plugin-polar-license/target
+            examples/tauri/src-tauri/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Plugin, Electron package, examples and Workers (npm test)
+        run: npm test
+      - name: Electron package in a real window
+        run: xvfb-run -a npm run test:electron-package:window
+
+      - name: crates.io dry run (builds the crate from the published file list)
+        working-directory: packages/tauri-plugin-polar-license
+        run: cargo publish --dry-run
+      - name: npm dry runs (file lists of both npm packages)
+        run: |
+          (cd packages/electron-polar-license-package && npm pack --dry-run)
+          (cd packages/tauri-plugin-polar-license && npm ci && npm run build && git diff --exit-code dist-js && npm pack --dry-run)
+
+  plugin-macos:
+    name: Tauri plugin tests (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: cargo test
+        working-directory: packages/tauri-plugin-polar-license
+        run: cargo test

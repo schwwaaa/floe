@@ -222,6 +222,16 @@ Then follow [the plugin's quick start](packages/tauri-plugin-polar-license/READM
 `Builder` with your Polar IDs, the `polar-license:default` permission, and
 the drop-in UI or the TypeScript API.
 
+The TypeScript bindings (`tauri-plugin-polar-license-api`) aren't on npm yet
+either. For the typed API, install them from your copy of this repo:
+
+```bash
+npm install ~/Projects/floe/packages/tauri-plugin-polar-license @tauri-apps/api
+```
+
+The drop-in UI needs no install: copy `ui/polar-license.js` and
+`ui/polar-license.css` into your front end.
+
 ### Use the Electron package in your app
 
 The package isn't on npm yet. Install it from your copy of this repo, in
