@@ -1,6 +1,7 @@
-// A minimal app for scripts/test-electron.mjs: setupPolarLicense + the
-// drop-in UI, pointed at tools/mock-polar.py. Nothing here is test-only API —
-// it's exactly how an app uses the package.
+// The smallest Electron app that uses electron-polar-license-package: the
+// README's Quick start, runnable (see README.md next to this file). Its IDs
+// are the ones tools/mock-polar.py expects. scripts/test-electron.mjs also
+// drives this app for the automated window test.
 
 "use strict";
 
@@ -8,7 +9,7 @@ const { app, BrowserWindow } = require("electron");
 const path = require("node:path");
 const { setupPolarLicense, sandbox, production } = require("../..");
 
-// Keep test data out of the real profile.
+// Used by the automated test only: keep its data out of the real profile.
 if (process.env.PL_TEST_DATA) app.setPath("userData", process.env.PL_TEST_DATA);
 
 const license = setupPolarLicense({

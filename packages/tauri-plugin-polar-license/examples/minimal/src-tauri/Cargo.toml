@@ -1,0 +1,20 @@
+[package]
+name = "polar-license-minimal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Its own project, not part of the plugin's crate.
+[workspace]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# This repo's copy of the plugin. In your app: `cargo add tauri-plugin-polar-license`.
+tauri-plugin-polar-license = { path = "../../.." }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Talk to tools/mock-polar.py on this computer instead of Polar.
+polar-mock = []

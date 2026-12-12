@@ -12,7 +12,7 @@ keywords = ["tauri", "tauri-plugin", "polar", "license", "licensing"]
 categories = ["gui", "authentication"]
 # Tauri plugins declare `links` so their permission files are exported to the app.
 links = "tauri-plugin-polar-license"
-exclude = ["/worker", "/ui", "/guest-js", "/dist-js", "/docs", "/.github", "/node_modules", "/package.json", "/package-lock.json", "/tsconfig.json"]
+exclude = ["/examples", "/worker", "/ui", "/guest-js", "/dist-js", "/docs", "/.github", "/node_modules", "/package.json", "/package-lock.json", "/tsconfig.json"]
 
 [dependencies]
 tauri = { version = "2" }

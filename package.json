@@ -5,7 +5,7 @@
   "license": "MIT OR Apache-2.0",
   "scripts": {
     "mock": "python3 tools/mock-polar.py",
-    "test:tauri-plugin": "cd packages/tauri-plugin-polar-license && cargo test",
+    "test:tauri-plugin": "cd packages/tauri-plugin-polar-license && cargo test && cd examples/minimal/src-tauri && cargo check --features polar-mock",
     "test:electron-package": "cd packages/electron-polar-license-package && npm install && npm test",
     "test:electron-package:window": "cd packages/electron-polar-license-package && npm run test:electron",
     "test:examples:electron": "cd examples/electron && npm install && npm test",

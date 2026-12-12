@@ -55,7 +55,7 @@ from before trials existed loading as paid.
 npm run test:electron
 ```
 
-It opens a small app (`test/electron-app/`) that uses `setupPolarLicense`
+It opens a small app (`examples/minimal/`, the minimal example) that uses `setupPolarLicense`
 and the drop-in UI, and drives it through four launches. Expected, at the
 end:
 

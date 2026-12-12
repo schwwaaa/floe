@@ -50,7 +50,8 @@ with the same behavior, license file format and machine fingerprint:
 | | Tauri v2 (Rust) | Electron (JavaScript) |
 |---|---|---|
 | **Library** | [`packages/tauri-plugin-polar-license`](packages/tauri-plugin-polar-license): a Tauri plugin (Rust crate + TypeScript bindings + drop-in UI) | [`packages/electron-polar-license-package`](packages/electron-polar-license-package): an npm package (main process + preload + drop-in UI) |
-| **Example app** | [`examples/tauri`](examples/tauri): a wgpu voxel renderer, licensed | [`examples/electron`](examples/electron): the same app ported to Electron + WebGPU, licensed |
+| **Minimal example** | [`examples/minimal`](packages/tauri-plugin-polar-license/examples/minimal): one window + the drop-in UI, runs against a local stand-in for Polar | [`examples/minimal`](packages/electron-polar-license-package/examples/minimal): the same for Electron |
+| **Full example app** | [`examples/tauri`](examples/tauri): a wgpu voxel renderer, licensed, with its own activation window | [`examples/electron`](examples/electron): the same app ported to Electron + WebGPU, licensed |
 
 Plus two optional Cloudflare Workers, a local stand-in for Polar used by
 every test suite, and the project website.
@@ -78,8 +79,10 @@ every test suite, and the project website.
 ```
 floe/
 ├── packages/
-│   ├── tauri-plugin-polar-license/      Tauri v2 plugin: Rust crate, TypeScript API, drop-in UI, docs
-│   └── electron-polar-license-package/  Electron npm package: core, preload, drop-in UI, docs
+│   ├── tauri-plugin-polar-license/      Tauri v2 plugin: Rust crate, TypeScript API, drop-in UI, docs,
+│   │                                    examples/minimal (smallest app using it)
+│   └── electron-polar-license-package/  Electron npm package: core, preload, drop-in UI, docs,
+│                                        examples/minimal (smallest app using it)
 ├── examples/
 │   ├── tauri/                           Tauri + wgpu voxel app using the Tauri plugin, licensing walkthrough
 │   └── electron/                        Electron + WebGPU port, uses packages/electron-polar-license-package
@@ -368,7 +371,7 @@ More: [support playbook](packages/tauri-plugin-polar-license/docs/support-playbo
 
 | | Tauri | Electron |
 |---|---|---|
-| Overview and quick start | [README](packages/tauri-plugin-polar-license/README.md) | [README](packages/electron-polar-license-package/README.md) |
+| Overview and quick start | [README](packages/tauri-plugin-polar-license/README.md), [minimal example](packages/tauri-plugin-polar-license/examples/minimal) | [README](packages/electron-polar-license-package/README.md), [minimal example](packages/electron-polar-license-package/examples/minimal) |
 | API | [Rust API](packages/tauri-plugin-polar-license/docs/rust-api.md), [front end](packages/tauri-plugin-polar-license/docs/frontend.md) | [API](packages/electron-polar-license-package/docs/api.md), [drop-in UI](packages/electron-polar-license-package/docs/frontend.md) |
 | Paid and trial keys | [trials.md](packages/tauri-plugin-polar-license/docs/trials.md) | [trials.md](packages/electron-polar-license-package/docs/trials.md) |
 | Polar setup, caveats, terminology | [polar-setup](packages/tauri-plugin-polar-license/docs/polar-setup.md), [caveats](packages/tauri-plugin-polar-license/docs/caveats.md), [terminology](packages/tauri-plugin-polar-license/docs/terminology.md) | [polar-setup](packages/electron-polar-license-package/docs/polar-setup.md), [caveats](packages/electron-polar-license-package/docs/caveats.md) (+ Electron-specific E1–E7) |

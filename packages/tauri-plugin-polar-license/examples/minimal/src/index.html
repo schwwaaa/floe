@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Minimal</title>
+  <!-- The plugin's drop-in UI (copied here by src-tauri/build.rs). -->
+  <link rel="stylesheet" href="polar-license.css">
+  <style>body { background: #05070b; color: #eef5fb; font-family: system-ui; padding: 24px; }</style>
+</head>
+<body>
+  <h1>Minimal app</h1>
+  <p id="state">Waiting for a license…</p>
+  <!-- Opens the license panel: type, key, days left, "Release this machine". -->
+  <button id="license">License…</button>
+
+  <script src="polar-license.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

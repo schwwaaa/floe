@@ -1,5 +1,5 @@
 PolarLicenseUI.mount({
-  appName: "Test App",
+  appName: "Minimal",
   onReleased: () => polarLicense.quit(),
   onQuit: () => polarLicense.quit(),
 });

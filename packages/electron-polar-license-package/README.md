@@ -99,6 +99,10 @@ Tested with Electron 45.4.1 on Node 22.
 
 ## Quick start
 
+Want running code first? [`examples/minimal`](examples/minimal) is this Quick
+start as a working app (one window + the drop-in UI) that you can run against a
+local stand-in for Polar, no account needed.
+
 ### 1. Polar (once per environment)
 
 Create a product with a **License Keys** benefit, **activation limit 1**, in
@@ -171,7 +175,7 @@ if (!status.licensed) {
 ```
 
 (Inline `<script>` blocks are blocked by a strict CSP; put that code in a
-file, as `test/electron-app/page.js` does.)
+file, as `examples/minimal/page.js` does.)
 
 ### 4. Before you ship
 

@@ -30,7 +30,7 @@ let failures = 0;
 const check = (ok, what) => { console.log(`${ok ? "✔" : "✖"} ${what}`); if (!ok) failures++; };
 
 async function launch(dir = data) {
-  const args = ["test/electron-app", "--remote-debugging-port=9333"];
+  const args = ["examples/minimal", "--remote-debugging-port=9333"];
   // Chromium's sandbox can't start as root (containers) or on CI runners that
   // restrict user namespaces (GitHub's Ubuntu images). Test harness only.
   if ((process.getuid && process.getuid() === 0) || process.env.CI) args.push("--no-sandbox");

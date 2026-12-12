@@ -69,6 +69,10 @@ Full walkthroughs: [How it works](docs/how-it-works.md).
 
 ## Quick start
 
+Want running code first? [`examples/minimal`](examples/minimal) is this Quick
+start as a working app (one window + the drop-in UI) that you can run against a
+local stand-in for Polar, no account needed.
+
 ### 1. Polar (once per app)
 
 Create a product with a **License Keys** benefit and **turn the activation
